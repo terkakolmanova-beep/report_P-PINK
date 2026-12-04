@@ -611,7 +611,7 @@
     }
   }
 
-  var TAB_LABELS = { leden: 'Leden 2026', unor: 'Únor 2026', brezen: 'Březen 2026', duben: 'Duben 2026', kveten: 'Květen 2026', cerven: 'Červen 2026', cervenec: 'Červenec 2026', srpen: 'Srpen 2026', zari: 'Září 2026', rijen: 'Říjen 2026', trendy: 'Trendy', rozpocet: 'Rozpočet 2026' };
+  var TAB_LABELS = { leden: 'Leden 2026', unor: 'Únor 2026', brezen: 'Březen 2026', duben: 'Duben 2026', kveten: 'Květen 2026', cerven: 'Červen 2026', cervenec: 'Červenec 2026', srpen: 'Srpen 2026', zari: 'Září 2026', rijen: 'Říjen 2026', listopad: 'Listopad 2026', trendy: 'Trendy', rozpocet: 'Rozpočet 2026' };
   var activeMonth = 'rijen';
 
   window.addEventListener('load', function() {
@@ -627,7 +627,7 @@
       return;
     }
     activeMonth = month;
-    ['leden','unor','brezen','duben','kveten','cerven','cervenec','srpen','zari','rijen','trendy','rozpocet'].forEach(function(m) {
+    ['leden','unor','brezen','duben','kveten','cerven','cervenec','srpen','zari','rijen','listopad','trendy','rozpocet'].forEach(function(m) {
       document.getElementById('tab-' + m).style.display = m === month ? '' : 'none';
       document.getElementById('tab-btn-' + m).classList.toggle('active', m === month);
     });
@@ -742,33 +742,33 @@
 
   /* ===================== TRENDY DATA ===================== */
   var MDATA = {
-    months: ['Leden', 'Únor', 'Březen', 'Duben', 'Květen', 'Červen', 'Červenec', 'Srpen', 'Září', 'Říjen'],
-    hodin:              [15.4,         35.7,          63,            126.7,         131.4,         175.5,         58,            32,            34,            113],
-    subjekty:           [12,           21,            22,            23,            25,            25,            21,            28,            30,            31],
-    faktury_hodnota:    [2250,         8000,          42650,         8850,          26600,         157200,        102729,        102270,        55145,         78971],
-    inkubace:           [2,            3,             1,             2,             3,             3,             2,             3,            3,             3],
-    akcelerace:         [1,            1,             2,             2,             3,             4,             2,             7,            5,             7],
-    prijmy:             [611773,       2182185,       8879760,       1257942,       7001839,       670683,        1090500,       461239,       461925,        2163571],
-    naklady:            [574593,       2762756,       1665523,       1718361,       5058968,       1813075,       1970805,       1389856,      1747362,       1700397],
-    stav_uctu:          [1463866.40,   883295.80,     8097532.98,    7637114,       9579984.16,    8437442,       7557136.40,    6628520,      5343082,       5806256],
-    pinkaka_prihlaseni: [null,         null,          111,           null,          null,          null,          null,          12,           18,            18],
-    pinkaka_pritomni:   [null,         null,          70,            null,          null,          null,          null,          null,         22,            13],
-    pinkaka_absolventi: [null,         null,          null,          21,            32,            20,            null,          null,         null,          null],
+    months: ['Leden', 'Únor', 'Březen', 'Duben', 'Květen', 'Červen', 'Červenec', 'Srpen', 'Září', 'Říjen', 'Listopad'],
+    hodin:              [15.4,         35.7,          63,            126.7,         131.4,         175.5,         58,            32,            34,            113,           null],
+    subjekty:           [12,           21,            22,            23,            25,            25,            21,            28,            30,            31,            null],
+    faktury_hodnota:    [2250,         8000,          42650,         8850,          26600,         157200,        102729,        102270,        55145,         78971,         null],
+    inkubace:           [2,            3,             1,             2,             3,             3,             2,             3,            3,             3,             null],
+    akcelerace:         [1,            1,             2,             2,             3,             4,             2,             7,            5,             7,             null],
+    prijmy:             [611773,       2182185,       8879760,       1257942,       7001839,       670683,        1090500,       461239,       461925,        2163571,       435559],
+    naklady:            [574593,       2762756,       1665523,       1718361,       5058968,       1813075,       1970805,       1389856,      1747362,       1700397,       1756275],
+    stav_uctu:          [1463866.40,   883295.80,     8097532.98,    7637114,       9579984.16,    8437442,       7557136.40,    6628520,      5343082,       5806256,       4485540],
+    pinkaka_prihlaseni: [null,         null,          111,           null,          null,          null,          null,          12,           18,            18,            null],
+    pinkaka_pritomni:   [null,         null,          70,            null,          null,          null,          null,          null,         22,            13,            null],
+    pinkaka_absolventi: [null,         null,          null,          21,            32,            20,            null,          null,         null,          null,          null],
 
-    idz_akce:           [17,           18,            32,            38,            25,            22,            0,             0,            12,            31],
-    idz_studenti:       [305,          349,           567,           665,           493,           328,           0,             0,            280,           541],
-    idz_skoly:          [3,            10,            13,            24,            5,             9,             0,             0,            11,            13],
-    virtualni_sidlo:    [2,            1,             4,             3,             2,             2,             3,             7,            5,             2],
-    poptavky_coworking: [3,            5,             3,             3,             7,             4,             6,             2,            2,             2],
-    hr_hpp:             [7,            7,             7,             7,             7,             8,             7,             8,            9,             8],
-    hr_dpc:             [4,            5,             5,             4,             5,             5,             4,             4,            4,             4],
-    hr_dpp:             [8,            10,            9,             9,             9,             8,             8,             10,           12,            10],
-    hr_ext:             [18,           18,            20,            20,            21,            26,            27,            28,           32,            36],
-    hr_odchozi:         [0,            1,             1,             1,             0,             1,             0,             1,            1,             0],
-    hr_prichozi:        [0,            3,             0,             0,             2,             3,             4,             2,            7,             2],
-    hr_zajemci:         [0,            0,             0,             1,             9,             9,             7,             9,            4,             8],
-    naklady_plan:       [1569667,      1577667,       1762667,       1562667,       1577667,       1437667,       1437667,       1452667,      1437667,       1437667],
-    naklady_finance:    [1614638,      1453730,       1392073,       1341671,       1361994,       2150229,       1161608,       0,            null,          0]
+    idz_akce:           [17,           18,            32,            38,            25,            22,            0,             0,            12,            31,            null],
+    idz_studenti:       [305,          349,           567,           665,           493,           328,           0,             0,            280,           541,           null],
+    idz_skoly:          [3,            10,            13,            24,            5,             9,             0,             0,            11,            13,            null],
+    virtualni_sidlo:    [2,            1,             4,             3,             2,             2,             3,             7,            5,             2,             null],
+    poptavky_coworking: [3,            5,             3,             3,             7,             4,             6,             2,            2,             2,             null],
+    hr_hpp:             [7,            7,             7,             7,             7,             8,             7,             8,            9,             8,             null],
+    hr_dpc:             [4,            5,             5,             4,             5,             5,             4,             4,            4,             4,             null],
+    hr_dpp:             [8,            10,            9,             9,             9,             8,             8,             10,           12,            10,            null],
+    hr_ext:             [18,           18,            20,            20,            21,            26,            27,            28,           32,            36,            null],
+    hr_odchozi:         [0,            1,             1,             1,             0,             1,             0,             1,            1,             0,             null],
+    hr_prichozi:        [0,            3,             0,             0,             2,             3,             4,             2,            7,             2,             null],
+    hr_zajemci:         [0,            0,             0,             1,             9,             9,             7,             9,            4,             8,             55],
+    naklady_plan:       [1569667,      1577667,       1762667,       1562667,       1577667,       1437667,       1437667,       1452667,      1437667,       1437667,       null],
+    naklady_finance:    [1614638,      1453730,       1392073,       1341671,       1361994,       2150229,       1161608,       0,            null,          0,             null]
   };
 
   var TREND_ROWS = [
@@ -1401,6 +1401,7 @@
     <div class="month-tab" id="tab-btn-srpen" onclick="switchTab('srpen')">Srpen 2026</div>
     <div class="month-tab" id="tab-btn-zari" onclick="switchTab('zari')">Září 2026</div>
     <div class="month-tab active" id="tab-btn-rijen" onclick="switchTab('rijen')">Říjen 2026</div>
+    <div class="month-tab" id="tab-btn-listopad" onclick="switchTab('listopad')">Listopad 2026</div>
     <div class="month-tab" id="tab-btn-trendy" onclick="switchTab('trendy')">📈 Trendy</div>
     <div class="month-tab" id="tab-btn-rozpocet" onclick="switchTab('rozpocet')">💰 Rozpočet</div>
   </div>
@@ -3928,6 +3929,39 @@
 
   </div><!-- /tab-rijen -->
 
+  <div id="tab-listopad" style="display:none;">
+
+    <!-- FINANCE -->
+    <div class="sec-label">Finance</div>
+    <div class="cf-card" style="margin-bottom:10px;">
+      <div class="cf-label">Stav na bankovních účtech k 30. 11. 2026 (3 účty)</div>
+      <div class="cf-val">4 485 540 Kč</div>
+    </div>
+    <div class="card" style="margin-bottom:10px;">
+      <div class="card-title">Příjmy a náklady – listopad</div>
+      <div class="row"><span class="rl">Příjmy</span><span class="rv g">435 559 Kč</span></div>
+      <div class="row"><span class="rl" style="color:#999;">Kumulativně (leden–listopad)</span><span class="rv" style="color:#999;">25 218 976 Kč</span></div>
+      <div class="row"><span class="rl">Výdaje</span><span class="rv r">1 756 275 Kč</span></div>
+      <div class="row"><span class="rl" style="color:#999;">Kumulativně (leden–listopad)</span><span class="rv" style="color:#999;">22 158 122 Kč</span></div>
+    </div>
+
+    <!-- LIDSKÉ ZDROJE -->
+    <div class="sec-label">Lidské zdroje a kapacity</div>
+    <div class="two">
+      <div class="card">
+        <div class="card-title">FTE a vytížení</div>
+        <div class="row"><span class="rl">Zájemci o spolupráci (SA+ II)</span><span class="rv">55</span></div>
+      </div>
+      <div class="card">
+        <div class="card-title">Obsazování pozic</div>
+        <div class="need-list">
+          <div class="need-item"><div class="need-dot" style="background:#8A37D2;"></div><div class="need-text">SA+ II – výběrové řízení probíhá</div></div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /tab-listopad -->
+
   <div id="tab-trendy" style="display:none;">
 
     <!-- Trend tabulka -->
@@ -3941,7 +3975,7 @@
             <th>Únor 2026</th>
             <th>Březen 2026</th>
             <th>Duben 2026</th>
-            <th>Květen 2026</th><th>Červen 2026</th><th>Červenec 2026</th><th>Srpen 2026</th><th>Září 2026</th><th>Říjen 2026</th>
+            <th>Květen 2026</th><th>Červen 2026</th><th>Červenec 2026</th><th>Srpen 2026</th><th>Září 2026</th><th>Říjen 2026</th><th>Listopad 2026</th>
             <th style="cursor:pointer; user-select:none;">
               <div class="trend-mode-dropdown" onclick="toggleTrendMenu()">
                 <span id="trend-change-hdr">Změna m/m</span>
