@@ -357,7 +357,8 @@
     body.print-all #tab-zari,
     body.print-all #tab-rijen,
     body.print-all #tab-listopad,
-    body.print-all #tab-trendy { display: block !important; }
+    body.print-all #tab-trendy,
+    body.print-all #tab-rozpocet { display: block !important; }
     body.print-all #tab-leden    { page-break-after: always; break-after: page; }
     body.print-all #tab-unor     { page-break-after: always; break-after: page; }
     body.print-all #tab-brezen   { page-break-after: always; break-after: page; }
@@ -369,6 +370,7 @@
     body.print-all #tab-zari     { page-break-after: always; break-after: page; }
     body.print-all #tab-rijen    { page-break-after: always; break-after: page; }
     body.print-all #tab-listopad { page-break-after: always; break-after: page; }
+    body.print-all #tab-trendy   { page-break-after: always; break-after: page; }
 
     /* Режим bez listopadu */
     body.print-bez-listopadu #tab-leden,
@@ -462,6 +464,11 @@
     body.print-trendy .trend-table td:last-child { position: static !important; box-shadow: none !important; }
     body.print-trendy .trend-cat td { position: static !important; }
 
+    @page trendy-page {
+      size: A4 landscape;
+      margin: 12mm 10mm 14mm;
+    }
+
     @page {
       size: A4;
       margin: 16mm 14mm 18mm;
@@ -524,6 +531,52 @@
     /* Skrýt globální datum v režimu multi-tab tisku */
     body.print-bez-listopadu .hdr-date,
     body.print-all .hdr-date { display: none !important; }
+
+    /* ── Čitelnost: tmavá pozadí – světlý text zachovat ── */
+    /* Showference gradient karta – text zůstane bílý */
+    [style*="linear-gradient(135deg,#2d1358"] { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+
+    /* Pipeline karty – tmavé záhlaví */
+    .pipe-hdr { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+
+    /* Event-card tmavý header */
+    .event-head { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+
+    /* Hdr gradient */
+    .hdr { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+
+    /* Trend tabulka – střídání řádků */
+    .trend-table tr { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+
+    /* Trend tabulka v print-all – landscape pro čitelnost */
+    body.print-all #tab-trendy,
+    body.print-bez-listopadu #tab-trendy {
+      page-break-before: always;
+      break-before: page;
+      page: trendy-page;
+    }
+    body.print-all #tab-rozpocet {
+      page: trendy-page;
+    }
+    body.print-all #tab-trendy .card[style*="overflow"],
+    body.print-bez-listopadu #tab-trendy .card[style*="overflow"] { overflow: visible !important; }
+    body.print-all .trend-table,
+    body.print-bez-listopadu .trend-table { font-size: 9px; width: 100%; table-layout: auto; }
+    body.print-all .trend-table th,
+    body.print-all .trend-table td,
+    body.print-bez-listopadu .trend-table th,
+    body.print-bez-listopadu .trend-table td { padding: 3px 5px; white-space: nowrap; }
+
+    /* Rozpočet tab */
+    body.print-all #tab-rozpocet table { font-size: 9px; width: 100%; }
+    body.print-all #tab-rozpocet td,
+    body.print-all #tab-rozpocet th { padding: 3px 5px; white-space: nowrap; }
+
+    /* TOP projekty karty – zachovat pozadí */
+    [style*="background:#f9f6fd"] { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+
+    /* Prog-desc text nesmí zmizet */
+    .prog-desc { font-size: 11px !important; color: #444 !important; }
   }
 
   @media (max-width: 600px) {
@@ -4403,6 +4456,7 @@
   </div><!-- /tab-trendy -->
 
   <div id="tab-rozpocet" style="display:none;">
+    <div class="print-month-label">Rozpočet 2026</div>
     <div class="sec-label">Čerpání rozpočtu 2026 – plán vs. realita</div>
     <div id="rozpocet-table-wrap"></div>
   </div>
