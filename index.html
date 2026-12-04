@@ -356,7 +356,9 @@
     body.print-all #tab-srpen,
     body.print-all #tab-zari,
     body.print-all #tab-rijen,
-    body.print-all #tab-trendy { display: block !important; }
+    body.print-all #tab-listopad,
+    body.print-all #tab-trendy,
+    body.print-all #tab-rozpocet { display: block !important; }
     body.print-all #tab-leden    { page-break-after: always; break-after: page; }
     body.print-all #tab-unor     { page-break-after: always; break-after: page; }
     body.print-all #tab-brezen   { page-break-after: always; break-after: page; }
@@ -367,6 +369,31 @@
     body.print-all #tab-srpen    { page-break-after: always; break-after: page; }
     body.print-all #tab-zari     { page-break-after: always; break-after: page; }
     body.print-all #tab-rijen    { page-break-after: always; break-after: page; }
+    body.print-all #tab-listopad { page-break-after: always; break-after: page; }
+    body.print-all #tab-trendy   { page-break-after: always; break-after: page; }
+
+    /* Режим bez listopadu */
+    body.print-bez-listopadu #tab-leden,
+    body.print-bez-listopadu #tab-unor,
+    body.print-bez-listopadu #tab-brezen,
+    body.print-bez-listopadu #tab-duben,
+    body.print-bez-listopadu #tab-kveten,
+    body.print-bez-listopadu #tab-cerven,
+    body.print-bez-listopadu #tab-cervenec,
+    body.print-bez-listopadu #tab-srpen,
+    body.print-bez-listopadu #tab-zari,
+    body.print-bez-listopadu #tab-rijen,
+    body.print-bez-listopadu #tab-trendy { display: block !important; }
+    body.print-bez-listopadu #tab-leden    { page-break-after: always; break-after: page; }
+    body.print-bez-listopadu #tab-unor     { page-break-after: always; break-after: page; }
+    body.print-bez-listopadu #tab-brezen   { page-break-after: always; break-after: page; }
+    body.print-bez-listopadu #tab-duben    { page-break-after: always; break-after: page; }
+    body.print-bez-listopadu #tab-kveten   { page-break-after: always; break-after: page; }
+    body.print-bez-listopadu #tab-cerven   { page-break-after: always; break-after: page; }
+    body.print-bez-listopadu #tab-cervenec { page-break-after: always; break-after: page; }
+    body.print-bez-listopadu #tab-srpen    { page-break-after: always; break-after: page; }
+    body.print-bez-listopadu #tab-zari     { page-break-after: always; break-after: page; }
+    body.print-bez-listopadu #tab-rijen    { page-break-after: always; break-after: page; }
 
     /* Stránka – odebrat overflow:hidden aby se obsah nelámala/neořezával */
     .page {
@@ -437,8 +464,26 @@
     body.print-trendy .trend-table td:last-child { position: static !important; box-shadow: none !important; }
     body.print-trendy .trend-cat td { position: static !important; }
 
+    @page trendy-page {
+      size: A4 landscape;
+      margin: 12mm 10mm 14mm;
+    }
+
     @page {
-      margin: 14mm 12mm;
+      size: A4;
+      margin: 16mm 14mm 18mm;
+      @top-left {
+        content: "P-PINK · Správní rada";
+        font-size: 8px;
+        color: #8B7BA8;
+        font-family: 'Fira Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      }
+      @top-right {
+        content: "Report 2026";
+        font-size: 8px;
+        color: #8B7BA8;
+        font-family: 'Fira Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      }
       @bottom-center {
         content: counter(page) " / " counter(pages);
         font-size: 9px;
@@ -446,6 +491,92 @@
         font-family: 'Fira Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
       }
     }
+
+    /* Lepší vizuální oddělení záložek při tisku */
+    .hdr { margin-bottom: 6px; }
+    .body { padding-top: 4px; }
+
+    /* Fotogalerie showference – nižší výška pro tisk */
+    img[style*="height:140px"] { height: 100px !important; }
+
+    /* prog-row tisk – zjednodušit layout, odebrat tmavé pozadí */
+    .prog-row { display: block !important; border-left: 3px solid #8A37D2; padding-left: 10px; margin-bottom: 10px; }
+    .prog-head { background: none !important; padding: 0 0 4px 0 !important; color: #411467 !important; margin-bottom: 4px; }
+    .prog-head-title { font-size: 12px; font-weight: 700; color: #411467 !important; }
+    .prog-head-tag { font-size: 10px; color: #8B7BA8 !important; opacity: 1 !important; }
+    .prog-body { padding: 0; }
+
+    /* Čísla KPI trochu menší aby se vešla */
+    .kpi-val { font-size: 20px !important; }
+    .kpi-lbl { font-size: 10px !important; }
+
+    /* Skrýt event-subnav/dropdown */
+    .trend-mode-dropdown { display: none; }
+
+    /* Gradient header zůstane, ale radius pryč */
+    .hdr { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+
+    /* Per-tab měsíční popisek pro tisk – skrytý na webu, viditelný při tisku */
+    .print-month-label { display: none; }
+    body.print-bez-listopadu .print-month-label,
+    body.print-all .print-month-label {
+      display: block !important;
+      font-size: 11px;
+      font-weight: 700;
+      color: #8B7BA8;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 6px;
+    }
+    /* Skrýt globální datum v režimu multi-tab tisku */
+    body.print-bez-listopadu .hdr-date,
+    body.print-all .hdr-date { display: none !important; }
+
+    /* ── Čitelnost: tmavá pozadí – světlý text zachovat ── */
+    /* Showference gradient karta – text zůstane bílý */
+    [style*="linear-gradient(135deg,#2d1358"] { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+
+    /* Pipeline karty – tmavé záhlaví */
+    .pipe-hdr { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+
+    /* Event-card tmavý header */
+    .event-head { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+
+    /* Hdr gradient */
+    .hdr { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+
+    /* Trend tabulka – střídání řádků */
+    .trend-table tr { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+
+    /* Trend tabulka v print-all – landscape pro čitelnost */
+    body.print-all #tab-trendy,
+    body.print-bez-listopadu #tab-trendy {
+      page-break-before: always;
+      break-before: page;
+      page: trendy-page;
+    }
+    body.print-all #tab-rozpocet {
+      page: trendy-page;
+    }
+    body.print-all #tab-trendy .card[style*="overflow"],
+    body.print-bez-listopadu #tab-trendy .card[style*="overflow"] { overflow: visible !important; }
+    body.print-all .trend-table,
+    body.print-bez-listopadu .trend-table { font-size: 9px; width: 100%; table-layout: auto; }
+    body.print-all .trend-table th,
+    body.print-all .trend-table td,
+    body.print-bez-listopadu .trend-table th,
+    body.print-bez-listopadu .trend-table td { padding: 3px 5px; white-space: nowrap; }
+
+    /* Rozpočet tab */
+    body.print-all #tab-rozpocet table { font-size: 9px; width: 100%; }
+    body.print-all #tab-rozpocet td,
+    body.print-all #tab-rozpocet th { padding: 3px 5px; white-space: nowrap; }
+
+    /* TOP projekty karty – zachovat pozadí */
+    [style*="background:#f9f6fd"] { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+
+    /* Prog-desc text nesmí zmizet */
+    .prog-desc { font-size: 11px !important; color: #444 !important; }
   }
 
   @media (max-width: 600px) {
@@ -611,7 +742,7 @@
     }
   }
 
-  var TAB_LABELS = { leden: 'Leden 2026', unor: 'Únor 2026', brezen: 'Březen 2026', duben: 'Duben 2026', kveten: 'Květen 2026', cerven: 'Červen 2026', cervenec: 'Červenec 2026', srpen: 'Srpen 2026', zari: 'Září 2026', rijen: 'Říjen 2026', trendy: 'Trendy', rozpocet: 'Rozpočet 2026' };
+  var TAB_LABELS = { leden: 'Leden 2026', unor: 'Únor 2026', brezen: 'Březen 2026', duben: 'Duben 2026', kveten: 'Květen 2026', cerven: 'Červen 2026', cervenec: 'Červenec 2026', srpen: 'Srpen 2026', zari: 'Září 2026', rijen: 'Říjen 2026', listopad: 'Listopad 2026', trendy: 'Trendy', rozpocet: 'Rozpočet 2026' };
   var activeMonth = 'rijen';
 
   window.addEventListener('load', function() {
@@ -627,7 +758,7 @@
       return;
     }
     activeMonth = month;
-    ['leden','unor','brezen','duben','kveten','cerven','cervenec','srpen','zari','rijen','trendy','rozpocet'].forEach(function(m) {
+    ['leden','unor','brezen','duben','kveten','cerven','cervenec','srpen','zari','rijen','listopad','trendy','rozpocet'].forEach(function(m) {
       document.getElementById('tab-' + m).style.display = m === month ? '' : 'none';
       document.getElementById('tab-btn-' + m).classList.toggle('active', m === month);
     });
@@ -742,33 +873,33 @@
 
   /* ===================== TRENDY DATA ===================== */
   var MDATA = {
-    months: ['Leden', 'Únor', 'Březen', 'Duben', 'Květen', 'Červen', 'Červenec', 'Srpen', 'Září', 'Říjen'],
-    hodin:              [15.4,         35.7,          63,            126.7,         131.4,         175.5,         58,            32,            34,            113],
-    subjekty:           [12,           21,            22,            23,            25,            25,            21,            28,            30,            31],
-    faktury_hodnota:    [2250,         8000,          42650,         8850,          26600,         157200,        102729,        102270,        55145,         78971],
-    inkubace:           [2,            3,             1,             2,             3,             3,             2,             3,            3,             3],
-    akcelerace:         [1,            1,             2,             2,             3,             4,             2,             7,            5,             7],
-    prijmy:             [611773,       2182185,       8879760,       1257942,       7001839,       670683,        1090500,       461239,       461925,        2163571],
-    naklady:            [574593,       2762756,       1665523,       1718361,       5058968,       1813075,       1970805,       1389856,      1747362,       1700397],
-    stav_uctu:          [1463866.40,   883295.80,     8097532.98,    7637114,       9579984.16,    8437442,       7557136.40,    6628520,      5343082,       5806256],
-    pinkaka_prihlaseni: [null,         null,          111,           null,          null,          null,          null,          12,           18,            18],
-    pinkaka_pritomni:   [null,         null,          70,            null,          null,          null,          null,          null,         22,            13],
-    pinkaka_absolventi: [null,         null,          null,          21,            32,            20,            null,          null,         null,          null],
+    months: ['Leden', 'Únor', 'Březen', 'Duben', 'Květen', 'Červen', 'Červenec', 'Srpen', 'Září', 'Říjen', 'Listopad'],
+    hodin:              [15.4,         35.7,          63,            126.7,         131.4,         175.5,         58,            32,            34,            113,           67.67],
+    subjekty:           [12,           21,            22,            23,            25,            25,            21,            28,            30,            31,            23],
+    faktury_hodnota:    [2250,         8000,          42650,         8850,          26600,         157200,        102729,        102270,        55145,         78971,         71500],
+    inkubace:           [2,            3,             1,             2,             3,             3,             2,             3,            3,             3,             3],
+    akcelerace:         [1,            1,             2,             2,             3,             4,             2,             7,            5,             7,             5],
+    prijmy:             [611773,       2182185,       8879760,       1257942,       7001839,       670683,        1090500,       461239,       461925,        2163571,       435559],
+    naklady:            [574593,       2762756,       1665523,       1718361,       5058968,       1813075,       1970805,       1389856,      1747362,       1700397,       1756275],
+    stav_uctu:          [1463866.40,   883295.80,     8097532.98,    7637114,       9579984.16,    8437442,       7557136.40,    6628520,      5343082,       5806256,       4485540],
+    pinkaka_prihlaseni: [null,         null,          111,           null,          null,          null,          null,          12,           18,            18,            18],
+    pinkaka_pritomni:   [null,         null,          70,            null,          null,          null,          null,          null,         22,            13,            14],
+    pinkaka_absolventi: [null,         null,          null,          21,            32,            20,            null,          null,         null,          null,          11],
 
-    idz_akce:           [17,           18,            32,            38,            25,            22,            0,             0,            12,            31],
-    idz_studenti:       [305,          349,           567,           665,           493,           328,           0,             0,            280,           541],
-    idz_skoly:          [3,            10,            13,            24,            5,             9,             0,             0,            11,            13],
-    virtualni_sidlo:    [2,            1,             4,             3,             2,             2,             3,             7,            5,             2],
-    poptavky_coworking: [3,            5,             3,             3,             7,             4,             6,             2,            2,             2],
-    hr_hpp:             [7,            7,             7,             7,             7,             8,             7,             8,            9,             8],
-    hr_dpc:             [4,            5,             5,             4,             5,             5,             4,             4,            4,             4],
-    hr_dpp:             [8,            10,            9,             9,             9,             8,             8,             10,           12,            10],
-    hr_ext:             [18,           18,            20,            20,            21,            26,            27,            28,           32,            36],
-    hr_odchozi:         [0,            1,             1,             1,             0,             1,             0,             1,            1,             0],
-    hr_prichozi:        [0,            3,             0,             0,             2,             3,             4,             2,            7,             2],
-    hr_zajemci:         [0,            0,             0,             1,             9,             9,             7,             9,            4,             8],
-    naklady_plan:       [1569667,      1577667,       1762667,       1562667,       1577667,       1437667,       1437667,       1452667,      1437667,       1437667],
-    naklady_finance:    [1614638,      1453730,       1392073,       1341671,       1361994,       2150229,       1161608,       0,            null,          0]
+    idz_akce:           [17,           18,            32,            38,            25,            22,            0,             0,            12,            31,            32],
+    idz_studenti:       [305,          349,           567,           665,           493,           328,           0,             0,            280,           541,           483],
+    idz_skoly:          [3,            10,            13,            24,            5,             9,             0,             0,            11,            13,            11],
+    virtualni_sidlo:    [2,            1,             4,             3,             2,             2,             3,             7,            5,             2,             3],
+    poptavky_coworking: [3,            5,             3,             3,             7,             4,             6,             2,            2,             2,             4],
+    hr_hpp:             [7,            7,             7,             7,             7,             8,             7,             8,            9,             8,             7],
+    hr_dpc:             [4,            5,             5,             4,             5,             5,             4,             4,            4,             4,             3],
+    hr_dpp:             [8,            10,            9,             9,             9,             8,             8,             10,           12,            10,            10],
+    hr_ext:             [18,           18,            20,            20,            21,            26,            27,            28,           32,            36,            37],
+    hr_odchozi:         [0,            1,             1,             1,             0,             1,             0,             1,            1,             0,             1],
+    hr_prichozi:        [0,            3,             0,             0,             2,             3,             4,             2,            7,             2,             null],
+    hr_zajemci:         [0,            0,             0,             1,             9,             9,             7,             9,            4,             8,             55],
+    naklady_plan:       [1569667,      1577667,       1762667,       1562667,       1577667,       1437667,       1437667,       1452667,      1437667,       1437667,       null],
+    naklady_finance:    [1614638,      1453730,       1392073,       1341671,       1361994,       2150229,       1161608,       0,            null,          0,             null]
   };
 
   var TREND_ROWS = [
@@ -1401,6 +1532,7 @@
     <div class="month-tab" id="tab-btn-srpen" onclick="switchTab('srpen')">Srpen 2026</div>
     <div class="month-tab" id="tab-btn-zari" onclick="switchTab('zari')">Září 2026</div>
     <div class="month-tab active" id="tab-btn-rijen" onclick="switchTab('rijen')">Říjen 2026</div>
+    <div class="month-tab" id="tab-btn-listopad" onclick="switchTab('listopad')">Listopad 2026</div>
     <div class="month-tab" id="tab-btn-trendy" onclick="switchTab('trendy')">📈 Trendy</div>
     <div class="month-tab" id="tab-btn-rozpocet" onclick="switchTab('rozpocet')">💰 Rozpočet</div>
   </div>
@@ -1408,6 +1540,7 @@
   <div class="body">
 
   <div id="tab-leden">
+    <div class="print-month-label">Leden 2026</div>
 
     <div class="sec-label">KPI hlavní činnosti – konzultace</div>
     <div class="kpi-grid">
@@ -1504,6 +1637,7 @@
   </div><!-- /tab-leden -->
 
   <div id="tab-unor" style="display:none;">
+    <div class="print-month-label">Únor 2026</div>
 
     <div class="sec-label">KPI hlavní činnosti – konzultace</div>
     <div class="kpi-grid">
@@ -1620,6 +1754,7 @@
   </div><!-- /tab-unor -->
 
   <div id="tab-brezen" style="display:none;">
+    <div class="print-month-label">Březen 2026</div>
 
     <!-- KPI -->
     <div class="sec-label">KPI hlavní činnosti – konzultace, inkubace, akcelerace</div>
@@ -1948,6 +2083,7 @@
   </div><!-- /tab-brezen -->
 
   <div id="tab-duben" style="display:none;">
+    <div class="print-month-label">Duben 2026</div>
 
     <!-- KPI -->
     <div class="sec-label">KPI hlavní činnosti – konzultace, inkubace, akcelerace</div>
@@ -2298,6 +2434,7 @@
   </div><!-- /tab-duben -->
 
   <div id="tab-kveten" style="display:none;">
+    <div class="print-month-label">Květen 2026</div>
 
     <!-- KPI -->
     <div class="sec-label">KPI hlavní činnosti – konzultace, inkubace, akcelerace</div>
@@ -2523,6 +2660,7 @@
   </div><!-- /tab-kveten -->
 
   <div id="tab-cerven" style="display:none;">
+    <div class="print-month-label">Červen 2026</div>
 
     <!-- KPI -->
     <div class="sec-label">KPI hlavní činnosti – konzultace, inkubace, akcelerace</div>
@@ -2798,6 +2936,7 @@
   </div><!-- /tab-cerven -->
 
   <div id="tab-cervenec" style="display:none;">
+    <div class="print-month-label">Červenec 2026</div>
 
     <!-- KPI -->
     <div class="sec-label">KPI hlavní činnosti – konzultace, inkubace, akcelerace</div>
@@ -3049,6 +3188,7 @@
   </div><!-- /tab-cervenec -->
 
   <div id="tab-srpen" style="display:none;">
+    <div class="print-month-label">Srpen 2026</div>
 
     <!-- KPI -->
     <div class="sec-label">KPI hlavní činnosti – konzultace, inkubace, akcelerace</div>
@@ -3313,6 +3453,7 @@
   </div><!-- /tab-srpen -->
 
   <div id="tab-zari" style="display:none;">
+    <div class="print-month-label">Září 2026</div>
 
     <!-- KPI -->
     <div class="sec-label">KPI hlavní činnosti – konzultace, inkubace, akcelerace</div>
@@ -3588,6 +3729,7 @@
   </div><!-- /tab-zari -->
 
   <div id="tab-rijen" style="display:none;">
+    <div class="print-month-label">Říjen 2026</div>
 
     <!-- KPI -->
     <div class="sec-label">KPI hlavní činnosti – konzultace, inkubace, akcelerace</div>
@@ -3846,7 +3988,400 @@
 
   </div><!-- /tab-rijen -->
 
+  <div id="tab-listopad" style="display:none;">
+    <div class="print-month-label">Listopad 2026</div>
+    <!-- KPI -->
+    <div class="sec-label">KPI hlavní činnosti – konzultace, inkubace, akcelerace</div>
+    <div class="kpi-grid">
+      <div class="kpi"><div class="kpi-val">67,7 h</div><div class="kpi-lbl">Odkonzultovaných hodin</div></div>
+      <div class="kpi"><div class="kpi-val">23</div><div class="kpi-lbl">Konzultované subjekty</div></div>
+      <div class="kpi"><div class="kpi-val">71 500 Kč</div><div class="kpi-lbl">Tržby z konzultací</div></div>
+      <div class="kpi"><div class="kpi-val">11</div><div class="kpi-lbl">Zapojené školy IDZ</div></div>
+      <div class="kpi"><div class="kpi-val">3</div><div class="kpi-lbl">Aktivní subjekty v inkubaci</div></div>
+      <div class="kpi"><div class="kpi-val">5</div><div class="kpi-lbl">Aktivní subjekty v akceleraci</div></div>
+      <div class="kpi"><div class="kpi-val">3</div><div class="kpi-lbl">Nová virtuální sídla</div></div>
+      <div class="kpi"><div class="kpi-val">4</div><div class="kpi-lbl">Poptávky coworking</div></div>
+    </div>
+
+    <!-- PROGRAMY -->
+    <div class="sec-label">Konzultace, inkubace a akcelerace</div>
+
+    <div class="prog-row">
+      <div class="prog-head">
+        <div class="prog-head-title">Konzultace</div>
+        <div class="prog-head-tag">Subjekty s konkrétním problémem</div>
+      </div>
+      <div class="prog-body">
+        <p class="prog-desc">Flexibilní individuální podpora zaměřená na různé oblasti podnikání. Jednorázové nebo balíčkové služby přizpůsobené potřebám subjektu.</p>
+        <div class="prog-stats-grid">
+          <div class="prog-stat"><span class="prog-sl">Marketing leady</span><span class="prog-sv">9</span></div>
+          <div class="prog-stat"><span class="prog-sl">Cold calls (obchodní)</span><span class="prog-sv">35</span></div>
+          <div class="prog-stat"><span class="prog-sl">Uzavřené zakázky</span><span class="prog-sv">8</span></div>
+          <div class="prog-stat"><span class="prog-sl">Konzultované projekty</span><span class="prog-sv">23</span></div>
+          <div class="prog-stat"><span class="prog-sl">Tržby z konzultací</span><span class="prog-sv">71 500 Kč</span></div>
+          <div class="prog-stat"><span class="prog-sl">Hodin úvodních</span><span class="prog-sv">11,98 h</span></div>
+          <div class="prog-stat"><span class="prog-sl">Hodin placených</span><span class="prog-sv">55,69 h</span></div>
+          <div class="prog-stat"><span class="prog-sl">Hodin PINKaka</span><span class="prog-sv">11,5 h</span></div>
+          <div class="prog-stat"><span class="prog-sl">PLATINN</span><span class="prog-sv">0 h</span></div>
+          <div class="prog-stat" style="grid-column:1/-1;"><span class="prog-sl">CELKEM</span><span class="prog-sv">89,42 h</span></div>
+        </div>
+        <div style="margin-top:10px;padding:8px 12px;background:#F3EAFC;border-left:3px solid #8A37D2;border-radius:0 6px 6px 0;font-size:12px;color:#333;line-height:1.5;">
+          Dodán <strong>1 příběh klienta</strong>
+        </div>
+        <a href="https://p-pink.cz/cesta-z-parkoviste-na-sjezdovku-uz-nemusi-bolet-s-elegantnim-resenim-prisel-yak/" target="_blank" style="display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-size:12px;font-weight:600;color:#8A37D2;text-decoration:none;">📖 Příběh klienta: YAK – lyžařský popruh, který změnil cestu na sjezdovku →</a>
+      </div>
+    </div>
+
+    <div class="prog-row">
+      <div class="prog-head">
+        <div class="prog-head-title">Inkubace</div>
+        <div class="prog-head-tag">Nápad → MVP → první zákazníci</div>
+      </div>
+      <div class="prog-body">
+        <p class="prog-desc">Strukturovaný 12týjodní program (6 bloků) pro jednotlivce s nápadem nebo začínající subjekty: validace nápadu, tým, MVP, go-to-market, prodej a základy fundraisingu.</p>
+        <div class="prog-stats-grid">
+          <div class="prog-stat"><span class="prog-sl">Aktivní subjekty</span><span class="prog-sv">3</span></div>
+          <div class="prog-stat"><span class="prog-sl">Délka programu</span><span class="prog-sv">12 týdnů</span></div>
+          <div class="prog-stat"><span class="prog-sl">Počet bloků</span><span class="prog-sv">6</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="prog-row">
+      <div class="prog-head">
+        <div class="prog-head-title">Akcelerace</div>
+        <div class="prog-head-tag">MVP → trh → škálování → investice</div>
+      </div>
+      <div class="prog-body">
+        <p class="prog-desc">Dlouhodobá individuální spolupráce (až 2 roky) pro subjekty s MVP a první tržní validací: vstup na trh, škálování prodeje a příprava na investici ve dvou fázích.</p>
+        <div class="prog-stats-grid">
+          <div class="prog-stat"><span class="prog-sl">Aktivní subjekty</span><span class="prog-sv">5</span></div>
+          <div class="prog-stat"><span class="prog-sl">Financování</span><span class="prog-sv" style="font-size:10px;">samotní klienti + PLATINN</span></div>
+          <div class="prog-stat"><span class="prog-sl">Max. délka</span><span class="prog-sv">až 2 roky</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- IDZ -->
+    <div class="sec-label">IDZ – Podnikavost pro středoškoláky</div>
+    <p style="font-size:12px;color:#555;line-height:1.55;margin-bottom:10px;">Projekt zaměřený na rozvoj podnikavého myšlení středoškoláků prostřednictvím workshopů, exkurzí a setkání s podnikateli. <a href="https://p-pink.cz/podnikavost-pro-stredoskolaky-idz/" target="_blank" style="color:#8A37D2;font-weight:600;">Více na p-pink.cz →</a></p>
+    <div class="card" style="margin-bottom:10px;">
+      <div class="row"><span class="rl">Zapojených škol</span><span class="rv">11</span></div>
+      <div class="row"><span class="rl">Zapojených žáků a studentů</span><span class="rv">483</span></div>
+      <div class="row"><span class="rl">Zapojených pedagogů</span><span class="rv">24</span></div>
+      <div class="row"><span class="rl">Počet akcí / aktivit</span><span class="rv">32</span></div>
+    </div>
+
+    <!-- PINKAKA -->
+    <div class="sec-label">PINKaka</div>
+    <p style="font-size:12px;color:#555;line-height:1.55;margin-bottom:10px;">Akademie podnikání PINKaka je bezplatný vzdělávací program pro začínající podnikatele v Pardubickém kraji. <a href="https://www.p-pink.cz/pinkaka/" target="_blank" style="color:#8A37D2;font-weight:600;">Více na p-pink.cz →</a></p>
+    <div class="card" style="margin-bottom:10px;">
+      <div class="row"><span class="rl">Přihlášky (listopadu – Polička)</span><span class="rv">18</span></div>
+      <div class="row"><span class="rl">Přítomni na 1. setkání v listopadu</span><span class="rv">14</span></div>
+      <div class="row"><span class="rl">Absolventi k dnešnímu dni</span><span class="rv">11</span></div>
+      <div class="row"><span class="rl">Přihlášky za celý podzimní běh</span><span class="rv">49</span></div>
+      <div class="row"><span class="rl">Přítomni na 1. setkání (podzim celkem)</span><span class="rv">36</span></div>
+      <div class="row" style="border-top:1px solid #ECE8F0;margin-top:4px;padding-top:4px;"><span class="rl" style="font-weight:600;color:#411467;">Ocenění absolventů</span><span class="rv"></span></div>
+      <div class="row"><span class="rl">🏆 Showference – oceněné projekty</span><span class="rv">3</span></div>
+      <div class="row"><span class="rl">🥇 Živnostník roku – Srdcař Pard. kraj</span><span class="rv" style="font-size:11px;">Lada Vančišinová</span></div>
+      <div class="row"><span class="rl">🥉 3. místo Podnikavá žena, AMSP ČR</span><span class="rv" style="font-size:11px;">Zora Střelcová (La Viva)</span></div>
+    </div>
+    <a href="https://p-pink.cz/pet-pribehu-pet-odvaznych-rozhodnuti-kralicko-zakoncilo-prvni-rocnik-pinkaka/" target="_blank" style="display:inline-flex;align-items:center;gap:6px;margin-bottom:6px;font-size:12px;font-weight:600;color:#8A37D2;text-decoration:none;">📖 Pět příběhů, pět odvážných rozhodnutí: Králicko zakončilo první ročník PINKaka →</a>
+    <a href="https://p-pink.cz/pinkaka-v-policce-odstartovala-13-nadejnych-projektů-a-novy-kratsi-format/" target="_blank" style="display:inline-flex;align-items:center;gap:6px;margin-bottom:10px;font-size:12px;font-weight:600;color:#8A37D2;text-decoration:none;">📖 PINKaka v Poličce odstartovala: 13 nadějných projektů a nový, kratší formát →</a>
+
+    <!-- HLAVNI AKCE -->
+    <div class="sec-label">Hlavní akce</div>
+    <div class="events-grid">
+      <div class="event-card">
+        <div class="event-head">
+          <div class="event-date-box" style="min-width:44px;"><div class="event-day">19</div><div class="event-mon">LIST</div></div>
+          <div class="event-title-wrap">
+            <div class="event-title">SHOWFERENCE 2026 – 5. ročník</div>
+            <div class="event-sub">Palác Pardubice · 550+ účastníků · Téma: Za hranice · <a href="https://www.showference.cz" target="_blank" style="color:#fff;opacity:0.85;">showference.cz →</a></div>
+          </div>
+        </div>
+        <div class="event-body" style="margin-top:8px;">
+          <div class="event-row"><div class="event-dot" style="background:#16a34a;"></div><div class="event-text">Rekordní a vyprodaný ročník · 21 řečníků · 13 partnerů · 2 stage</div></div>
+        </div>
+      </div>
+      <div class="event-card">
+        <div class="event-head">
+          <div class="event-date-box" style="min-width:44px;"><div class="event-day">25</div><div class="event-mon">LIST</div></div>
+          <div class="event-title-wrap">
+            <div class="event-title">PINKaka Králicko – Galaodpoledne</div>
+            <div class="event-sub">Zakončení 1. ročníku programu</div>
+          </div>
+        </div>
+        <div class="event-body" style="margin-top:8px;">
+          <div class="event-row"><div class="event-dot" style="background:#16a34a;"></div><div class="event-text">Proběhlo · Prezentovalo 5 projektů</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHEERS4EU -->
+    <div class="sec-label">CHEERS4EU + Cirkulární hub</div>
+    <p style="font-size:12px;color:#555;line-height:1.55;margin-bottom:10px;">Pilotní projekt zaměřený na rozvoj cirkulární ekonomiky ve městech Pardubického kraje, podporující inovace směřující k udržitelnější budoucnosti. <a href="https://cirkularni-hub.cz" target="_blank" style="color:#8A37D2;font-weight:600;">Více na cirkularni-hub.cz →</a></p>
+    <div class="card" style="margin-bottom:10px;">
+      <div class="card-title">Aktivity v listopadu</div>
+      <div class="row"><span class="rl">CHEERS4EU projektové aktivity</span><span class="rv">průběžně</span></div>
+      <div class="row"><span class="rl">CE Hub partnerství (viz níže)</span><span class="rv">2 nová</span></div>
+    </div>
+
+    <!-- AI HUB -->
+    <!-- FINANCE -->
+    <div class="sec-label">Finance</div>
+    <div class="cf-card" style="margin-bottom:10px;">
+      <div class="cf-label">Stav na bankovních účtech k 30. 11. 2026 (3 účty)</div>
+      <div class="cf-val">4 485 540 Kč</div>
+    </div>
+    <div class="card" style="margin-bottom:10px;">
+      <div class="card-title">Příjmy a náklady – listopad</div>
+      <div class="row"><span class="rl">Příjmy</span><span class="rv g">435 559 Kč</span></div>
+      <div class="row"><span class="rl" style="color:#999;">Kumulativně (leden–listopad)</span><span class="rv" style="color:#999;">25 218 976 Kč</span></div>
+      <div class="row"><span class="rl">Výdaje</span><span class="rv r">1 756 275 Kč</span></div>
+      <div class="row"><span class="rl" style="color:#999;">Kumulativně (leden–listopad)</span><span class="rv" style="color:#999;">22 158 122 Kč</span></div>
+    </div>
+
+    <!-- BUDOVA -->
+    <div class="sec-label">Budova</div>
+    <div class="two" style="margin-bottom:10px;">
+      <div class="card">
+        <div class="card-title">Obsazenost coworkingu</div>
+        <div class="row"><span class="rl">10 dní (balíček)</span><span class="rv">8 osob</span></div>
+        <div class="row"><span class="rl">Flexi</span><span class="rv">4 osoby</span></div>
+        <div class="row"><span class="rl">Fix</span><span class="rv">4 osoby</span></div>
+      </div>
+      <div class="card">
+        <div class="card-title">Zasedací místnosti</div>
+        <div class="row"><span class="rl">Konferenční (obsazenost)</span><span class="rv">20 dní</span></div>
+        <div class="row"><span class="rl">Konferenční (příjmy)</span><span class="rv g">11 200 Kč</span></div>
+        <div class="row"><span class="rl">Jednací (obsazenost)</span><span class="rv">17 dní</span></div>
+        <div class="row"><span class="rl">Jednací (příjmy)</span><span class="rv g">3 900 Kč</span></div>
+      </div>
+    </div>
+    <div class="card" style="margin-bottom:10px;">
+      <div class="card-title">Příjmy z budovy – listopad</div>
+      <div class="row"><span class="rl">Coworking</span><span class="rv g">35 562 Kč</span></div>
+      <div class="row"><span class="rl">Kanceláře</span><span class="rv g">70 923 Kč</span></div>
+      <div class="row"><span class="rl">Virtuální sídla P-PINK</span><span class="rv g">3 495 Kč</span></div>
+      <div class="row"><span class="rl">Nová virtuální sídla</span><span class="rv">3 nová</span></div>
+    </div>
+
+    <!-- CE HUB -->
+    <div class="sec-label">CE Hub – nová partnerství</div>
+    <div class="card" style="margin-bottom:10px;">
+      <div class="card-title">2 nová strategická partnerství v listopadu</div>
+      <div class="need-list" style="margin-top:8px;">
+        <div class="need-item">
+          <div class="need-dot" style="background:#27ae60;width:10px;height:10px;border-radius:50%;flex-shrink:0;"></div>
+          <div class="need-text"><strong>Zelená obec roku (ČSOB)</strong> — propagace CE skenů měst</div>
+        </div>
+        <div class="need-item" style="margin-top:8px;">
+          <div class="need-dot" style="background:#27ae60;width:10px;height:10px;border-radius:50%;flex-shrink:0;"></div>
+          <div class="need-text"><strong>Materiálový a metalurgický výzkum s.r.o.</strong> — propagace CE skenů měst a účast na Týdnu teorie a praxe na UPCE <span class="pill p-amber" style="font-size:10px;">první jednání v říjnu</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LIDSKÉ ZDROJE -->
+    <div class="sec-label">Lidské zdroje a kapacity</div>
+    <!-- LIDSKÉ ZDROJE -->
+    <div class="sec-label">Lidské zdroje a kapacity</div>
+    <div class="fte-grid">
+      <div class="fte-card"><div class="fte-val">7</div><div class="fte-type">HPP</div><div class="fte-note">Hlavní pracovní poměr</div></div>
+      <div class="fte-card"><div class="fte-val">3&nbsp;/&nbsp;4</div><div class="fte-type">DPČ</div><div class="fte-note">aktivní v listopadu / celkem</div></div>
+      <div class="fte-card"><div class="fte-val">10&nbsp;/&nbsp;16</div><div class="fte-type">DPP</div><div class="fte-note">aktivní v listopadu / celkem</div></div>
+      <div class="fte-card"><div class="fte-val">37</div><div class="fte-type">Externisté</div><div class="fte-note">Smlouva o spolupráci</div></div>
+    </div>
+    <div class="two" style="margin-bottom:10px;">
+      <div class="card">
+        <div class="card-title">FTE a vytížení</div>
+        <div class="row"><span class="rl">Průměrné FTE (zaměstnanci)</span><span class="rv">9,2</span></div>
+        <div class="row"><span class="rl">Ukončené DPP</span><span class="rv">1</span></div>
+        <div class="row"><span class="rl">Zájemci o spolupráci (SA+ II)</span><span class="rv">55</span></div>
+      </div>
+      <div class="card">
+        <div class="card-title">Obsazování pozic</div>
+        <div class="need-list">
+          <div class="need-item"><div class="need-dot" style="background:#8A37D2;"></div><div class="need-text">SA+ II – výběrové řízení probíhá</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SHOWFERENCE 2026 -->
+    <div class="sec-label">SHOWFERENCE 2026 – 5. ročník</div>
+    <div style="background:linear-gradient(135deg,#2d1358 0%,#411467 100%);border-radius:12px;padding:16px;margin-bottom:10px;">
+      <div style="font-size:11px;letter-spacing:0.1em;color:#c9a0f0;text-transform:uppercase;font-weight:700;margin-bottom:4px;">19. listopadu 2026 · Palác Pardubice · Téma: Za hranice</div>
+      <div style="font-size:18px;font-weight:800;color:#fff;margin-bottom:14px;">Rekordní a vyprodaný 5. ročník</div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px;">
+        <div style="background:rgba(255,255,255,0.12);border-radius:8px;padding:10px;text-align:center;">
+          <div style="font-size:22px;font-weight:800;color:#fff;">550+</div>
+          <div style="font-size:11px;color:#c9a0f0;">účastníků</div>
+        </div>
+        <div style="background:rgba(255,255,255,0.12);border-radius:8px;padding:10px;text-align:center;">
+          <div style="font-size:22px;font-weight:800;color:#fff;">21</div>
+          <div style="font-size:11px;color:#c9a0f0;">řečníků</div>
+        </div>
+        <div style="background:rgba(255,255,255,0.12);border-radius:8px;padding:10px;text-align:center;">
+          <div style="font-size:22px;font-weight:800;color:#fff;">13</div>
+          <div style="font-size:11px;color:#c9a0f0;">partnerů</div>
+        </div>
+        <div style="background:rgba(255,255,255,0.12);border-radius:8px;padding:10px;text-align:center;">
+          <div style="font-size:22px;font-weight:800;color:#fff;">2</div>
+          <div style="font-size:11px;color:#c9a0f0;">stage</div>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px;">
+        <div style="background:rgba(255,255,255,0.08);border-radius:8px;padding:8px;text-align:center;">
+          <div style="font-size:16px;font-weight:700;color:#fff;">650 000+</div>
+          <div style="font-size:11px;color:#c9a0f0;">kontaktů se značkou</div>
+        </div>
+        <div style="background:rgba(255,255,255,0.08);border-radius:8px;padding:8px;text-align:center;">
+          <div style="font-size:16px;font-weight:700;color:#fff;">615 000+</div>
+          <div style="font-size:11px;color:#c9a0f0;">zobrazení obsahu</div>
+        </div>
+        <div style="background:rgba(255,255,255,0.08);border-radius:8px;padding:8px;text-align:center;">
+          <div style="font-size:16px;font-weight:700;color:#fff;">38 000+</div>
+          <div style="font-size:11px;color:#c9a0f0;">návštěv webu</div>
+        </div>
+      </div>
+      <div style="font-size:12px;color:#c9a0f0;"><strong style="color:#fff;">Partneři:</strong> Deloitte (generální) · Start it @ČSOB · ERA · FEI Uni Pardubice · Ranketta · CzechInvest · Stat. město Pardubice · RETIA</div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px;">
+      <img src="https://www.showference.cz/foto-2026/IMG_7699.jpg" alt="Sál SHOWFERENCE 2026" style="width:100%;border-radius:8px;object-fit:cover;object-position:top;height:140px;">
+      <img src="https://www.showference.cz/foto-2026/IMG_7764.jpg" alt="Hejtman Martin Netolický" style="width:100%;border-radius:8px;object-fit:cover;object-position:top;height:140px;">
+      <img src="https://www.showference.cz/foto-2026/IMG_8492.jpg" alt="Networking" style="width:100%;border-radius:8px;object-fit:cover;object-position:top;height:140px;">
+      <img src="https://www.showference.cz/foto-2026/IMG_8115.jpg" alt="Panelová diskuze" style="width:100%;border-radius:8px;object-fit:cover;object-position:top;height:140px;">
+      <img src="https://www.showference.cz/foto-2026/1795184719730.jpeg" alt="TOP projekt PINKaka" style="width:100%;border-radius:8px;object-fit:cover;object-position:top;height:140px;">
+      <img src="https://www.showference.cz/foto-2026/IMG_8711.jpg" alt="TOP inovativní nápad" style="width:100%;border-radius:8px;object-fit:cover;object-position:top;height:140px;">
+    </div>
+
+    <!-- TOP PROJEKTY -->
+    <div style="margin-bottom:14px;">
+      <div class="sec-label" style="margin-top:4px;">TOP projekty SHOWFERENCE 2026</div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
+
+        <!-- TOP Inovativní projekt -->
+        <div style="background:#f9f6fd;border-radius:10px;padding:12px;border:1px solid #e8dff5;">
+          <div style="font-size:10px;font-weight:700;letter-spacing:0.08em;color:#8A37D2;text-transform:uppercase;margin-bottom:8px;">TOP Inovativní projekt</div>
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            <div style="display:flex;align-items:flex-start;gap:6px;">
+              <span style="font-size:14px;flex-shrink:0;">🥇</span>
+              <div>
+                <div style="font-size:12px;font-weight:700;color:#2d1358;line-height:1.3;">Born4Flight</div>
+                <div style="font-size:11px;color:#6b4fa0;">Jakub Ešpandr · 7,80 b.</div>
+              </div>
+            </div>
+            <div style="display:flex;align-items:flex-start;gap:6px;">
+              <span style="font-size:14px;flex-shrink:0;">🥈</span>
+              <div>
+                <div style="font-size:12px;font-weight:700;color:#2d1358;line-height:1.3;">Koumio</div>
+                <div style="font-size:11px;color:#6b4fa0;">Barbora Fafílková · 7,20 b.</div>
+              </div>
+            </div>
+            <div style="display:flex;align-items:flex-start;gap:6px;">
+              <span style="font-size:14px;flex-shrink:0;">🥉</span>
+              <div>
+                <div style="font-size:12px;font-weight:700;color:#2d1358;line-height:1.3;">Coalshift</div>
+                <div style="font-size:11px;color:#6b4fa0;">AI plánování směn · 7,07 b.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TOP Studentský projekt -->
+        <div style="background:#f9f6fd;border-radius:10px;padding:12px;border:1px solid #e8dff5;">
+          <div style="font-size:10px;font-weight:700;letter-spacing:0.08em;color:#8A37D2;text-transform:uppercase;margin-bottom:8px;">TOP Studentský projekt</div>
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            <div style="display:flex;align-items:flex-start;gap:6px;">
+              <span style="font-size:14px;flex-shrink:0;">🥇</span>
+              <div>
+                <div style="font-size:12px;font-weight:700;color:#2d1358;line-height:1.3;">Vodní rostliny a antibiotika</div>
+                <div style="font-size:11px;color:#6b4fa0;">Martina Černá · 7,93 b.</div>
+              </div>
+            </div>
+            <div style="display:flex;align-items:flex-start;gap:6px;">
+              <span style="font-size:14px;flex-shrink:0;">🥈</span>
+              <div>
+                <div style="font-size:12px;font-weight:700;color:#2d1358;line-height:1.3;">Data pro lidi</div>
+                <div style="font-size:11px;color:#6b4fa0;">Filip Kohout · 7,80 b.</div>
+              </div>
+            </div>
+            <div style="display:flex;align-items:flex-start;gap:6px;">
+              <span style="font-size:14px;flex-shrink:0;">🥉</span>
+              <div>
+                <div style="font-size:12px;font-weight:700;color:#2d1358;line-height:1.3;">Zonic</div>
+                <div style="font-size:11px;color:#6b4fa0;">Matyáš Malý · 7,47 b.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TOP projekt PINKaka -->
+        <div style="background:#f9f6fd;border-radius:10px;padding:12px;border:1px solid #e8dff5;">
+          <div style="font-size:10px;font-weight:700;letter-spacing:0.08em;color:#8A37D2;text-transform:uppercase;margin-bottom:8px;">TOP projekt PINKaka</div>
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            <div style="display:flex;align-items:flex-start;gap:6px;">
+              <span style="font-size:14px;flex-shrink:0;">🥇</span>
+              <div>
+                <div style="font-size:12px;font-weight:700;color:#2d1358;line-height:1.3;">Kovovýroba Radim Strnad</div>
+                <div style="font-size:11px;color:#6b4fa0;">6,73 b.</div>
+              </div>
+            </div>
+            <div style="display:flex;align-items:flex-start;gap:6px;">
+              <span style="font-size:14px;flex-shrink:0;">🥈</span>
+              <div>
+                <div style="font-size:12px;font-weight:700;color:#2d1358;line-height:1.3;">Kovo Tingl</div>
+                <div style="font-size:11px;color:#6b4fa0;">6,67 b.</div>
+              </div>
+            </div>
+            <div style="display:flex;align-items:flex-start;gap:6px;">
+              <span style="font-size:14px;flex-shrink:0;">🥈</span>
+              <div>
+                <div style="font-size:12px;font-weight:700;color:#2d1358;line-height:1.3;">Kvítí trochu jinak</div>
+                <div style="font-size:11px;color:#6b4fa0;">Dita Pejcha Nováková · 6,67 b.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- SHOWFERENCE BLOG -->
+    <div style="margin-top:12px;margin-bottom:10px;">
+      <a href="https://p-pink.cz/proc-vas-vyhazov-z-prace-muze-zachranit-vojta-rocek-na-showferenci-2026/" target="_blank" style="display:inline-flex;align-items:center;gap:6px;margin-bottom:6px;font-size:12px;font-weight:600;color:#8A37D2;text-decoration:none;">📖 Proč vás vyhazov z práce může zachránit? Vojta Roček na SHOWFERENCI nešetřil nikoho →</a>
+      <a href="https://p-pink.cz/rekord-vyzkus-i-remeslo-top-projekty-pardubickeho-kraje-ocenene-na-showferenci-2026/" target="_blank" style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:#8A37D2;text-decoration:none;">📖 Rekord, výzkum i řemeslo. TOP projekty Pardubického kraje oceněné na SHOWFERENCI 2026 →</a>
+    </div>
+
+    <!-- RIZIKA -->
+    <div class="sec-label">Rizika a mitigace</div>
+    <div class="card">
+      <div class="risk-hdr"><span>Riziko</span><span>Závažnost</span><span>Mitigace</span></div>
+      <div class="risk-row">
+        <span class="risk-lbl">Obsazení pozic SMART akcelérátor+ II</span>
+        <span><span class="pill p-orange">střední</span></span>
+        <span class="risk-mit">Výběrová řízení proběhla, většina pozic je obsazena; některé pohovory ještě probíhají. Probíhá příprava žádosti, řeší se veřejná podpora.</span>
+      </div>
+    </div>
+
+    <!-- VYHLED -->
+    <div class="sec-label">Výhled – prosinec 2026</div>
+    <div class="outlook-grid">
+      <div class="card">
+        <div class="card-title">Body pro příští správní radu</div>
+        <div class="need-list">
+          <div class="need-item"><div class="need-dot"></div><div class="need-text">Aktuální plnění KPI 2026</div></div>
+          <div class="need-item"><div class="need-dot"></div><div class="need-text">Akční plán na 2027</div></div>
+          <div class="need-item"><div class="need-dot"></div><div class="need-text">Plán KPI 2027</div></div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /tab-listopad -->
+
   <div id="tab-trendy" style="display:none;">
+    <div class="print-month-label">Trendy 2026</div>
 
     <!-- Trend tabulka -->
     <div class="sec-label">Vývoj klíčových ukazatelů</div>
@@ -3859,7 +4394,7 @@
             <th>Únor 2026</th>
             <th>Březen 2026</th>
             <th>Duben 2026</th>
-            <th>Květen 2026</th><th>Červen 2026</th><th>Červenec 2026</th><th>Srpen 2026</th><th>Září 2026</th><th>Říjen 2026</th>
+            <th>Květen 2026</th><th>Červen 2026</th><th>Červenec 2026</th><th>Srpen 2026</th><th>Září 2026</th><th>Říjen 2026</th><th>Listopad 2026</th>
             <th style="cursor:pointer; user-select:none;">
               <div class="trend-mode-dropdown" onclick="toggleTrendMenu()">
                 <span id="trend-change-hdr">Změna m/m</span>
@@ -3921,6 +4456,7 @@
   </div><!-- /tab-trendy -->
 
   <div id="tab-rozpocet" style="display:none;">
+    <div class="print-month-label">Rozpočet 2026</div>
     <div class="sec-label">Čerpání rozpočtu 2026 – plán vs. realita</div>
     <div id="rozpocet-table-wrap"></div>
   </div>
