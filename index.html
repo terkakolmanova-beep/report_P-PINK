@@ -433,19 +433,23 @@
       page-break-inside: avoid;
     }
 
-    /* Grafy nesmí být rozděleny přes dvě strany */
+    /* Grafy – 4 sloupce v landscape, vše na jednu stranu */
+    .charts-grid {
+      grid-template-columns: repeat(4, 1fr) !important;
+      gap: 6px !important;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
     .chart-card {
       break-inside: avoid;
       page-break-inside: avoid;
+      padding: 6px 8px !important;
     }
+    .chart-title { font-size: 9px !important; margin-bottom: 4px !important; }
     canvas {
       break-inside: avoid;
       page-break-inside: avoid;
-      max-height: 240px !important;
-    }
-    .charts-grid {
-      break-inside: avoid;
-      page-break-inside: avoid;
+      max-height: 110px !important;
     }
     .trend-section {
       break-inside: avoid;
