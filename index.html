@@ -357,8 +357,7 @@
     body.print-all #tab-zari,
     body.print-all #tab-rijen,
     body.print-all #tab-listopad,
-    body.print-all #tab-trendy,
-    body.print-all #tab-rozpocet { display: block !important; }
+    body.print-all #tab-trendy { display: block !important; }
     body.print-all #tab-leden    { page-break-after: always; break-after: page; }
     body.print-all #tab-unor     { page-break-after: always; break-after: page; }
     body.print-all #tab-brezen   { page-break-after: always; break-after: page; }
@@ -4397,7 +4396,7 @@
             <th>Květen 2026</th><th>Červen 2026</th><th>Červenec 2026</th><th>Srpen 2026</th><th>Září 2026</th><th>Říjen 2026</th><th>Listopad 2026</th>
             <th style="cursor:pointer; user-select:none;">
               <div class="trend-mode-dropdown" onclick="toggleTrendMenu()">
-                <span id="trend-change-hdr">Změna m/m</span>
+                <span id="trend-change-hdr">Změna m/m <span style="font-weight:400;font-size:9px;opacity:0.7;">(měsíc/měsíc)</span></span>
                 <span class="trend-mode-arrow">▾</span>
                 <div class="trend-mode-menu" id="trend-mode-menu">
                   <div class="trend-mode-menu-item active" data-mode="mom" onclick="event.stopPropagation();setTrendMode('mom')">Změna m/m</div>
