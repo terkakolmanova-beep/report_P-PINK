@@ -356,6 +356,7 @@
     body.print-all #tab-srpen,
     body.print-all #tab-zari,
     body.print-all #tab-rijen,
+    body.print-all #tab-listopad,
     body.print-all #tab-trendy { display: block !important; }
     body.print-all #tab-leden    { page-break-after: always; break-after: page; }
     body.print-all #tab-unor     { page-break-after: always; break-after: page; }
@@ -367,6 +368,30 @@
     body.print-all #tab-srpen    { page-break-after: always; break-after: page; }
     body.print-all #tab-zari     { page-break-after: always; break-after: page; }
     body.print-all #tab-rijen    { page-break-after: always; break-after: page; }
+    body.print-all #tab-listopad { page-break-after: always; break-after: page; }
+
+    /* Режим bez listopadu */
+    body.print-bez-listopadu #tab-leden,
+    body.print-bez-listopadu #tab-unor,
+    body.print-bez-listopadu #tab-brezen,
+    body.print-bez-listopadu #tab-duben,
+    body.print-bez-listopadu #tab-kveten,
+    body.print-bez-listopadu #tab-cerven,
+    body.print-bez-listopadu #tab-cervenec,
+    body.print-bez-listopadu #tab-srpen,
+    body.print-bez-listopadu #tab-zari,
+    body.print-bez-listopadu #tab-rijen,
+    body.print-bez-listopadu #tab-trendy { display: block !important; }
+    body.print-bez-listopadu #tab-leden    { page-break-after: always; break-after: page; }
+    body.print-bez-listopadu #tab-unor     { page-break-after: always; break-after: page; }
+    body.print-bez-listopadu #tab-brezen   { page-break-after: always; break-after: page; }
+    body.print-bez-listopadu #tab-duben    { page-break-after: always; break-after: page; }
+    body.print-bez-listopadu #tab-kveten   { page-break-after: always; break-after: page; }
+    body.print-bez-listopadu #tab-cerven   { page-break-after: always; break-after: page; }
+    body.print-bez-listopadu #tab-cervenec { page-break-after: always; break-after: page; }
+    body.print-bez-listopadu #tab-srpen    { page-break-after: always; break-after: page; }
+    body.print-bez-listopadu #tab-zari     { page-break-after: always; break-after: page; }
+    body.print-bez-listopadu #tab-rijen    { page-break-after: always; break-after: page; }
 
     /* Stránka – odebrat overflow:hidden aby se obsah nelámala/neořezával */
     .page {
@@ -438,7 +463,20 @@
     body.print-trendy .trend-cat td { position: static !important; }
 
     @page {
-      margin: 14mm 12mm;
+      size: A4;
+      margin: 16mm 14mm 18mm;
+      @top-left {
+        content: "P-PINK · Správní rada";
+        font-size: 8px;
+        color: #8B7BA8;
+        font-family: 'Fira Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      }
+      @top-right {
+        content: "Report 2026";
+        font-size: 8px;
+        color: #8B7BA8;
+        font-family: 'Fira Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      }
       @bottom-center {
         content: counter(page) " / " counter(pages);
         font-size: 9px;
@@ -446,6 +484,46 @@
         font-family: 'Fira Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
       }
     }
+
+    /* Lepší vizuální oddělení záložek při tisku */
+    .hdr { margin-bottom: 6px; }
+    .body { padding-top: 4px; }
+
+    /* Fotogalerie showference – nižší výška pro tisk */
+    img[style*="height:140px"] { height: 100px !important; }
+
+    /* prog-row tisk – zjednodušit layout */
+    .prog-row { display: block !important; border-left: 3px solid #8A37D2; padding-left: 10px; margin-bottom: 10px; }
+    .prog-head { margin-bottom: 4px; }
+    .prog-head-title { font-size: 12px; font-weight: 700; color: #411467; }
+    .prog-head-tag { font-size: 10px; color: #8B7BA8; }
+    .prog-body { padding: 0; }
+
+    /* Čísla KPI trochu menší aby se vešla */
+    .kpi-val { font-size: 20px !important; }
+    .kpi-lbl { font-size: 10px !important; }
+
+    /* Skrýt event-subnav/dropdown */
+    .trend-mode-dropdown { display: none; }
+
+    /* Gradient header zůstane, ale radius pryč */
+    .hdr { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+
+    /* Per-tab měsíční popisek pro tisk – skrytý na webu, viditelný při tisku */
+    .print-month-label { display: none; }
+    body.print-bez-listopadu .print-month-label,
+    body.print-all .print-month-label {
+      display: block !important;
+      font-size: 11px;
+      font-weight: 700;
+      color: #8B7BA8;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 6px;
+    }
+    /* Skrýt globální datum v režimu multi-tab tisku */
+    body.print-bez-listopadu .hdr-date,
+    body.print-all .hdr-date { display: none !important; }
   }
 
   @media (max-width: 600px) {
@@ -1409,6 +1487,7 @@
   <div class="body">
 
   <div id="tab-leden">
+    <div class="print-month-label">Leden 2026</div>
 
     <div class="sec-label">KPI hlavní činnosti – konzultace</div>
     <div class="kpi-grid">
@@ -1505,6 +1584,7 @@
   </div><!-- /tab-leden -->
 
   <div id="tab-unor" style="display:none;">
+    <div class="print-month-label">Únor 2026</div>
 
     <div class="sec-label">KPI hlavní činnosti – konzultace</div>
     <div class="kpi-grid">
@@ -1621,6 +1701,7 @@
   </div><!-- /tab-unor -->
 
   <div id="tab-brezen" style="display:none;">
+    <div class="print-month-label">Březen 2026</div>
 
     <!-- KPI -->
     <div class="sec-label">KPI hlavní činnosti – konzultace, inkubace, akcelerace</div>
@@ -1949,6 +2030,7 @@
   </div><!-- /tab-brezen -->
 
   <div id="tab-duben" style="display:none;">
+    <div class="print-month-label">Duben 2026</div>
 
     <!-- KPI -->
     <div class="sec-label">KPI hlavní činnosti – konzultace, inkubace, akcelerace</div>
@@ -2299,6 +2381,7 @@
   </div><!-- /tab-duben -->
 
   <div id="tab-kveten" style="display:none;">
+    <div class="print-month-label">Květen 2026</div>
 
     <!-- KPI -->
     <div class="sec-label">KPI hlavní činnosti – konzultace, inkubace, akcelerace</div>
@@ -2524,6 +2607,7 @@
   </div><!-- /tab-kveten -->
 
   <div id="tab-cerven" style="display:none;">
+    <div class="print-month-label">Červen 2026</div>
 
     <!-- KPI -->
     <div class="sec-label">KPI hlavní činnosti – konzultace, inkubace, akcelerace</div>
@@ -2799,6 +2883,7 @@
   </div><!-- /tab-cerven -->
 
   <div id="tab-cervenec" style="display:none;">
+    <div class="print-month-label">Červenec 2026</div>
 
     <!-- KPI -->
     <div class="sec-label">KPI hlavní činnosti – konzultace, inkubace, akcelerace</div>
@@ -3050,6 +3135,7 @@
   </div><!-- /tab-cervenec -->
 
   <div id="tab-srpen" style="display:none;">
+    <div class="print-month-label">Srpen 2026</div>
 
     <!-- KPI -->
     <div class="sec-label">KPI hlavní činnosti – konzultace, inkubace, akcelerace</div>
@@ -3314,6 +3400,7 @@
   </div><!-- /tab-srpen -->
 
   <div id="tab-zari" style="display:none;">
+    <div class="print-month-label">Září 2026</div>
 
     <!-- KPI -->
     <div class="sec-label">KPI hlavní činnosti – konzultace, inkubace, akcelerace</div>
@@ -3589,6 +3676,7 @@
   </div><!-- /tab-zari -->
 
   <div id="tab-rijen" style="display:none;">
+    <div class="print-month-label">Říjen 2026</div>
 
     <!-- KPI -->
     <div class="sec-label">KPI hlavní činnosti – konzultace, inkubace, akcelerace</div>
@@ -3848,6 +3936,7 @@
   </div><!-- /tab-rijen -->
 
   <div id="tab-listopad" style="display:none;">
+    <div class="print-month-label">Listopad 2026</div>
     <!-- KPI -->
     <div class="sec-label">KPI hlavní činnosti – konzultace, inkubace, akcelerace</div>
     <div class="kpi-grid">
@@ -4151,6 +4240,7 @@
   </div><!-- /tab-listopad -->
 
   <div id="tab-trendy" style="display:none;">
+    <div class="print-month-label">Trendy 2026</div>
 
     <!-- Trend tabulka -->
     <div class="sec-label">Vývoj klíčových ukazatelů</div>
