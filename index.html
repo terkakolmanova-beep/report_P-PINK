@@ -499,11 +499,11 @@
     /* Fotogalerie showference – nižší výška pro tisk */
     img[style*="height:140px"] { height: 100px !important; }
 
-    /* prog-row tisk – zjednodušit layout */
+    /* prog-row tisk – zjednodušit layout, odebrat tmavé pozadí */
     .prog-row { display: block !important; border-left: 3px solid #8A37D2; padding-left: 10px; margin-bottom: 10px; }
-    .prog-head { margin-bottom: 4px; }
-    .prog-head-title { font-size: 12px; font-weight: 700; color: #411467; }
-    .prog-head-tag { font-size: 10px; color: #8B7BA8; }
+    .prog-head { background: none !important; padding: 0 0 4px 0 !important; color: #411467 !important; margin-bottom: 4px; }
+    .prog-head-title { font-size: 12px; font-weight: 700; color: #411467 !important; }
+    .prog-head-tag { font-size: 10px; color: #8B7BA8 !important; opacity: 1 !important; }
     .prog-body { padding: 0; }
 
     /* Čísla KPI trochu menší aby se vešla */
