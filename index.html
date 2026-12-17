@@ -797,10 +797,10 @@
     if (rozpBtn) rozpBtn.style.display = 'none';
 
     // Sekce skryté pro partner i public
-    var sectionsToHide = ['Lidské zdroje', 'Rizika a mitigace', 'Čerpání'];
+    var sectionsToHide = ['Lidské zdroje', 'Rizika a mitigace', 'Čerpání', 'Finance'];
     if (REPORT_MODE === 'public') {
-      // Public navíc skryje Finance, Budova a veškeré detailní konzultační sekce
-      sectionsToHide = sectionsToHide.concat(['Finance', 'Budova', 'Konzultace']);
+      // Public navíc skryje Budova a veškeré detailní konzultační sekce
+      sectionsToHide = sectionsToHide.concat(['Budova', 'Konzultace']);
     }
     document.querySelectorAll('.sec-label').forEach(function(label) {
       var text = label.textContent.trim();
@@ -841,6 +841,15 @@
     document.querySelectorAll('.prog-stat').forEach(function(stat) {
       var sl = stat.querySelector('.prog-sl');
       if (sl && sl.textContent.indexOf('Tržby') >= 0) stat.style.display = 'none';
+    });
+
+    // Skrýt finance a rozpočet grafy v Trendy
+    ['chart-finance', 'chart-rozpocet'].forEach(function(id) {
+      var canvas = document.getElementById(id);
+      if (canvas) {
+        var card = canvas.closest('.card');
+        if (card) card.style.display = 'none';
+      }
     });
 
     // Skrýt finance a HR kategorie v trendové tabulce
