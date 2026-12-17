@@ -796,6 +796,20 @@
     var rozpBtn = document.getElementById('tab-btn-rozpocet');
     if (rozpBtn) rozpBtn.style.display = 'none';
 
+    // Public: zobrazit jen záložky Výsledky + Trendy, skrýt vše ostatní
+    if (REPORT_MODE === 'public') {
+      var publicTabs = ['vyvoj', 'trendy'];
+      ['leden','unor','brezen','duben','kveten','cerven','cervenec','srpen','zari','rijen','listopad','rozpocet'].forEach(function(m) {
+        var b = document.getElementById('tab-btn-' + m);
+        if (b) b.style.display = 'none';
+      });
+      publicTabs.forEach(function(m) {
+        var b = document.getElementById('tab-btn-' + m);
+        if (b) b.style.display = '';
+      });
+      return;
+    }
+
     // Sekce skryté pro partner i public
     var sectionsToHide = ['Lidské zdroje', 'Rizika a mitigace', 'Čerpání', 'Finance'];
     if (REPORT_MODE === 'public') {
@@ -880,13 +894,18 @@
     });
   }
 
-  var TAB_LABELS = { leden: 'Leden 2026', unor: 'Únor 2026', brezen: 'Březen 2026', duben: 'Duben 2026', kveten: 'Květen 2026', cerven: 'Červen 2026', cervenec: 'Červenec 2026', srpen: 'Srpen 2026', zari: 'Září 2026', rijen: 'Říjen 2026', listopad: 'Listopad 2026', trendy: 'Trendy', rozpocet: 'Rozpočet 2026' };
+  var TAB_LABELS = { leden: 'Leden 2026', unor: 'Únor 2026', brezen: 'Březen 2026', duben: 'Duben 2026', kveten: 'Květen 2026', cerven: 'Červen 2026', cervenec: 'Červenec 2026', srpen: 'Srpen 2026', zari: 'Září 2026', rijen: 'Říjen 2026', listopad: 'Listopad 2026', trendy: 'Trendy', rozpocet: 'Rozpočet 2026', vyvoj: 'Výsledky 2026' };
   var activeMonth = 'rijen';
 
   window.addEventListener('load', function() {
-    switchTab('rijen');
-    var bar = document.querySelector('.month-tabs');
-    if (bar) bar.scrollLeft = bar.scrollWidth;
+    if (REPORT_MODE === 'public') {
+      buildPublicOverview();
+      switchTab('vyvoj');
+    } else {
+      switchTab('rijen');
+      var bar = document.querySelector('.month-tabs');
+      if (bar) bar.scrollLeft = bar.scrollWidth;
+    }
     applyModeRestrictions();
   });
 
@@ -897,9 +916,12 @@
       return;
     }
     activeMonth = month;
-    ['leden','unor','brezen','duben','kveten','cerven','cervenec','srpen','zari','rijen','listopad','trendy','rozpocet'].forEach(function(m) {
-      document.getElementById('tab-' + m).style.display = m === month ? '' : 'none';
-      document.getElementById('tab-btn-' + m).classList.toggle('active', m === month);
+    var allTabs = ['leden','unor','brezen','duben','kveten','cerven','cervenec','srpen','zari','rijen','listopad','trendy','rozpocet','vyvoj'];
+    allTabs.forEach(function(m) {
+      var t = document.getElementById('tab-' + m);
+      var b = document.getElementById('tab-btn-' + m);
+      if (t) t.style.display = m === month ? '' : 'none';
+      if (b) b.classList.toggle('active', m === month);
     });
     var label = TAB_LABELS[month] || '';
     document.getElementById('hdr-date').textContent = label;
@@ -910,6 +932,116 @@
     if (REPORT_MODE !== 'internal') applyModeRestrictions();
     var btn = document.getElementById('tab-btn-' + month);
     if (btn) btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
+  }
+
+  function buildPublicOverview() {
+    var el = document.getElementById('tab-vyvoj');
+    if (!el || el.dataset.built) return;
+    el.dataset.built = '1';
+
+    var sum = function(arr) { return arr.reduce(function(a,v){ return a + (v||0); }, 0); };
+    var totalHodin = Math.round(sum(MDATA.hodin));
+    var totalIDZakce = sum(MDATA.idz_akce);
+    var totalIDZstudenti = sum(MDATA.idz_studenti).toLocaleString('cs-CZ');
+    var totalIDZskoly = sum(MDATA.idz_skoly);
+    var totalPinkAbs = sum(MDATA.pinkaka_absolventi);
+    var maxSubjekty = Math.max.apply(null, MDATA.subjekty);
+    var currentInk = MDATA.inkubace[MDATA.inkubace.length - 1];
+    var currentAkc = MDATA.akcelerace[MDATA.akcelerace.length - 1];
+
+    el.innerHTML = [
+      '<div style="max-width:720px;margin:0 auto 2rem;">',
+      '  <div style="background:linear-gradient(135deg,#411467 0%,#8A37D2 100%);border-radius:16px;padding:2rem 2.4rem;color:#fff;margin-bottom:1.5rem;">',
+      '    <div style="font-size:13px;letter-spacing:.08em;text-transform:uppercase;opacity:.75;margin-bottom:.4rem;">Pardubický inkubátor a akcelerátor</div>',
+      '    <div style="font-size:1.6rem;font-weight:800;line-height:1.25;margin-bottom:1rem;">Rok 2026 v P-PINK</div>',
+      '    <div style="font-size:14px;line-height:1.6;opacity:.9;">',
+      '      Podporujeme podnikavé lidi a firmy v Pardubickém kraji — od prvního nápadu přes inkubaci a akceleraci až po přípravu na investici.',
+      '      Tento přehled shrnuje, čeho jsme společně dosáhli od ledna do listopadu 2026.',
+      '    </div>',
+      '  </div>',
+
+      '  <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin-bottom:1.5rem;">',
+      '    ' + pubStat(totalHodin + '+', 'hodin konzultací', 'Individuální odborná podpora pro firmy a podnikatele napříč celým rokem.'),
+      '    ' + pubStat(maxSubjekty, 'firem v jednom měsíci', 'Rekordní počet aktivně podporovaných subjektů v jediném měsíci.'),
+      '    ' + pubStat(currentInk + ' inkub. / ' + currentAkc + ' akcel.', 'programy k listopadu', 'Firmy zapojené do intenzivního inkubačního a akceleračního programu.'),
+      '    ' + pubStat(totalPinkAbs, 'absolventů PINKaka', 'Začínající podnikatelé, kteří prošli naší Akademií podnikání.'),
+      '  </div>',
+
+      '  <div class="card" style="margin-bottom:1rem;">',
+      '    <div class="card-title">🤝 Konzultace, inkubace a akcelerace</div>',
+      '    <p style="font-size:14px;line-height:1.65;color:#444;margin:0 0 .8rem;">',
+      '      V roce 2026 jsme poskytli celkem <strong>' + totalHodin + '+ hodin</strong> individuálních konzultací.',
+      '      Pracujeme se subjekty od prvotního nápadu přes validaci produktu až po přípravu na investici.',
+      '      Náš inkubační program nabízí 12týdenní strukturovanou podporu, akcelerační program pak dlouhodobé partnerství pro firmy připravené na rychlý růst.',
+      '    </p>',
+      '    <div style="display:flex;gap:1rem;flex-wrap:wrap;">',
+      '      ' + pubBadge('Konzultace', 'Flexibilní odborná podpora v oblasti podnikání, marketingu, financí nebo inovací.'),
+      '      ' + pubBadge('Inkubace', 'Strukturovaný 12týdenní program pro začínající firmy s nápadem nebo prvním MVP.'),
+      '      ' + pubBadge('Akcelerace', 'Intenzivní podpora pro firmy s validovaným produktem a prvními zákazníky.'),
+      '    </div>',
+      '    <div style="margin-top:1rem;border-top:1px solid #f0eaf7;padding-top:.8rem;">',
+      '      <div style="font-size:12px;font-weight:700;color:#8A37D2;margin-bottom:.5rem;">PŘÍBĚHY KLIENTŮ</div>',
+      '      ' + pubLink('https://p-pink.cz/pribeh-get-out-fun-a-glitru/', 'Get Out, fun & glitru'),
+      '      ' + pubLink('https://p-pink.cz/qc-solutions-safe4entry-pribeh-a-mentoring-v-p-pink/', 'QC Solutions – Safe4Entry'),
+      '      ' + pubLink('https://p-pink.cz/pribeh-medfima-firma-stojici-na-dvou-zakladatelich-k-tymu-ktery-sdili-odpovednost/', 'MEDFIMA – od dvou zakladatelů k týmu'),
+      '      ' + pubLink('https://p-pink.cz/pribeh-firmy-ktera-chtela-rust-a-pritom-zustat-sama-sebou-suvo-technik_dboc/', 'SUVO Technik – růst i autenticita'),
+      '    </div>',
+      '  </div>',
+
+      '  <div class="card" style="margin-bottom:1rem;">',
+      '    <div class="card-title">🎓 PINKaka – Akademie podnikání</div>',
+      '    <p style="font-size:14px;line-height:1.65;color:#444;margin:0 0 .8rem;">',
+      '      Bezplatný vzdělávací program pro začínající podnikatele v Pardubickém kraji.',
+      '      V roce 2026 programem prošlo celkem <strong>' + totalPinkAbs + ' absolventů</strong>.',
+      '      Program pokrývá klíčová témata: validace nápadu, tým, MVP, go-to-market a základy financování.',
+      '    </p>',
+      '    ' + pubLink('https://www.p-pink.cz/pinkaka/', 'Více o PINKaka na p-pink.cz'),
+      '    ' + pubLink('https://p-pink.cz/pet-pribehu-pet-odvaznych-rozhodnuti-kralicko-zakoncilo-prvni-rocnik-pinkaka/', 'Příběhy absolventů: Králicko zakončilo první ročník'),
+      '  </div>',
+
+      '  <div class="card" style="margin-bottom:1rem;">',
+      '    <div class="card-title">🏫 IDZ – Podnikavost pro středoškoláky</div>',
+      '    <p style="font-size:14px;line-height:1.65;color:#444;margin:0 0 1rem;">',
+      '      Program rozvíjí podnikavé myšlení u středoškoláků prostřednictvím workshopů, exkurzí a setkání s podnikateli.',
+      '      V roce 2026 jsme realizovali <strong>' + totalIDZakce + ' akcí</strong>, do kterých se zapojilo přes <strong>' + totalIDZstudenti + ' žáků a studentů</strong> z celého Pardubického kraje.',
+      '    </p>',
+      '    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem;margin-bottom:.8rem;">',
+      '      ' + pubMini(totalIDZakce, 'akcí a aktivit'),
+      '      ' + pubMini(totalIDZstudenti, 'žáků celkem'),
+      '      ' + pubMini(totalIDZskoly, 'zapojení školy'),
+      '    </div>',
+      '    ' + pubLink('https://p-pink.cz/podnikavost-pro-stredoskolaky-idz/', 'Více o IDZ na p-pink.cz'),
+      '  </div>',
+
+      '  <div style="text-align:center;padding:1rem 0;font-size:13px;color:#999;">',
+      '    Data zahrnují období leden – listopad 2026.',
+      '    <br><a href="https://p-pink.cz" target="_blank" style="color:#8A37D2;font-weight:600;">p-pink.cz</a>',
+      '  </div>',
+      '</div>'
+    ].join('\n');
+
+    function pubStat(val, label, desc) {
+      return '<div style="background:#f7f3fc;border-radius:12px;padding:1.1rem 1.2rem;">' +
+        '<div style="font-size:1.6rem;font-weight:800;color:#411467;line-height:1.1;">' + val + '</div>' +
+        '<div style="font-size:13px;font-weight:700;color:#8A37D2;margin:.2rem 0 .4rem;">' + label + '</div>' +
+        '<div style="font-size:12px;color:#666;line-height:1.5;">' + desc + '</div>' +
+        '</div>';
+    }
+    function pubBadge(title, desc) {
+      return '<div style="background:#fff;border:1px solid #e8ddf5;border-radius:8px;padding:.6rem .9rem;flex:1;min-width:140px;">' +
+        '<div style="font-size:12px;font-weight:700;color:#411467;">' + title + '</div>' +
+        '<div style="font-size:11px;color:#666;margin-top:.2rem;line-height:1.4;">' + desc + '</div>' +
+        '</div>';
+    }
+    function pubLink(url, label) {
+      return '<a href="' + url + '" target="_blank" style="display:block;font-size:13px;font-weight:600;color:#8A37D2;text-decoration:none;padding:.25rem 0;">→ ' + label + '</a>';
+    }
+    function pubMini(val, label) {
+      return '<div style="background:#f7f3fc;border-radius:8px;padding:.7rem .9rem;text-align:center;">' +
+        '<div style="font-size:1.3rem;font-weight:800;color:#411467;">' + val + '</div>' +
+        '<div style="font-size:11px;color:#666;margin-top:.2rem;">' + label + '</div>' +
+        '</div>';
+    }
   }
 
   var pdfSelectedMonth = 'leden';
@@ -1675,6 +1807,7 @@
     <div class="month-tab" id="tab-btn-listopad" onclick="switchTab('listopad')">Listopad 2026</div>
     <div class="month-tab" id="tab-btn-trendy" onclick="switchTab('trendy')">📈 Trendy</div>
     <div class="month-tab" id="tab-btn-rozpocet" onclick="switchTab('rozpocet')">💰 Rozpočet</div>
+    <div class="month-tab" id="tab-btn-vyvoj" onclick="switchTab('vyvoj')" style="display:none;">📊 Výsledky 2026</div>
   </div>
 
   <div class="body">
@@ -4615,6 +4748,8 @@
     <div class="sec-label">Čerpání rozpočtu 2026 – plán vs. realita</div>
     <div id="rozpocet-table-wrap"></div>
   </div>
+
+  <div id="tab-vyvoj" style="display:none;padding:1.5rem 1rem 2rem;"></div>
 
   </div><!-- /body -->
 
