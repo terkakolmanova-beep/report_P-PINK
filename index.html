@@ -828,9 +828,9 @@
     document.querySelectorAll('.cf-card').forEach(function(el){ el.style.display = 'none'; });
 
     // Skrýt KPI tile "Tržby z konzultací"
-    document.querySelectorAll('.kpi-card').forEach(function(el) {
-      var kl = el.querySelector('.kl');
-      if (kl && kl.textContent.indexOf('Tržby') >= 0) el.style.display = 'none';
+    document.querySelectorAll('.kpi').forEach(function(el) {
+      var lbl = el.querySelector('.kpi-lbl');
+      if (lbl && lbl.textContent.indexOf('Tržby') >= 0) el.style.display = 'none';
     });
 
     // Skrýt řádky "Tržby" v kartách měsíce
