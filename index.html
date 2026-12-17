@@ -946,8 +946,7 @@
     var totalIDZskoly = sum(MDATA.idz_skoly);
     var totalPinkAbs = sum(MDATA.pinkaka_absolventi);
     var maxSubjekty = Math.max.apply(null, MDATA.subjekty);
-    var currentInk = MDATA.inkubace[MDATA.inkubace.length - 1];
-    var currentAkc = MDATA.akcelerace[MDATA.akcelerace.length - 1];
+    var totalVirtSidla = sum(MDATA.virtualni_sidlo);
 
     el.innerHTML = [
       '<div style="max-width:720px;margin:0 auto 2rem;">',
@@ -963,7 +962,7 @@
       '  <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin-bottom:1.5rem;">',
       '    ' + pubStat(totalHodin + '+', 'hodin konzultací', 'Individuální odborná podpora pro firmy a podnikatele napříč celým rokem.'),
       '    ' + pubStat(maxSubjekty, 'firem v jednom měsíci', 'Rekordní počet aktivně podporovaných subjektů v jediném měsíci.'),
-      '    ' + pubStat(currentInk + ' inkub. / ' + currentAkc + ' akcel.', 'programy k listopadu', 'Firmy zapojené do intenzivního inkubačního a akceleračního programu.'),
+      '    ' + pubStat(totalVirtSidla, 'nových virtuálních sídel', 'Celkový počet nově zřízených virtuálních sídel v P-PINK během roku 2026.'),
       '    ' + pubStat(totalPinkAbs, 'absolventů PINKaka', 'Začínající podnikatelé, kteří prošli naší Akademií podnikání.'),
       '  </div>',
 
