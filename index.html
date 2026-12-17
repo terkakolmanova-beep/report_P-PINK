@@ -791,9 +791,16 @@
 
   function applyModeRestrictions() {
     if (REPORT_MODE === 'internal') return;
-    var sectionsToHide = ['Lidské zdroje', 'Rizika a mitigace'];
+
+    // Skrýt záložku Rozpočet
+    var rozpBtn = document.getElementById('tab-btn-rozpocet');
+    if (rozpBtn) rozpBtn.style.display = 'none';
+
+    // Sekce skryté pro partner i public
+    var sectionsToHide = ['Lidské zdroje', 'Rizika a mitigace', 'Čerpání'];
     if (REPORT_MODE === 'public') {
-      sectionsToHide = sectionsToHide.concat(['Finance', 'Budova']);
+      // Public navíc skryje Finance, Budova a veškeré detailní konzultační sekce
+      sectionsToHide = sectionsToHide.concat(['Finance', 'Budova', 'Konzultace']);
     }
     document.querySelectorAll('.sec-label').forEach(function(label) {
       var text = label.textContent.trim();
@@ -806,18 +813,54 @@
         }
       }
     });
-    var cardTitlesToHide = ['Body pro'];
-    if (REPORT_MODE !== 'internal') {
-      cardTitlesToHide = cardTitlesToHide.concat(['IDZ – žádost o platbu', 'SMART akcelérátor+ II – žádost o FNV']);
-      if (REPORT_MODE === 'partner') {
-        document.querySelectorAll('.cf-card').forEach(function(el){ el.style.display = 'none'; });
-      }
-    }
+
+    // Karty skryté podle title
+    var cardTitlesToHide = ['Body pro', 'IDZ – žádost o platbu', 'SMART akcelérátor+ II – žádost o FNV'];
     document.querySelectorAll('.card-title').forEach(function(title) {
       var text = title.textContent.trim();
       if (cardTitlesToHide.some(function(s){ return text.indexOf(s) === 0; })) {
         var card = title.closest('.card');
         if (card) card.style.display = 'none';
+      }
+    });
+
+    // Skrýt stav účtů (.cf-card)
+    document.querySelectorAll('.cf-card').forEach(function(el){ el.style.display = 'none'; });
+
+    // Skrýt KPI tile "Tržby z konzultací"
+    document.querySelectorAll('.kpi-card').forEach(function(el) {
+      var kl = el.querySelector('.kl');
+      if (kl && kl.textContent.indexOf('Tržby') >= 0) el.style.display = 'none';
+    });
+
+    // Skrýt řádky "Tržby" v kartách měsíce
+    document.querySelectorAll('.row').forEach(function(row) {
+      var rl = row.querySelector('.rl');
+      if (rl && rl.textContent.trim().indexOf('Tržby') >= 0) row.style.display = 'none';
+    });
+
+    // Skrýt finance a HR kategorie v trendové tabulce
+    var hideTrendCats = ['Finance', 'Personalistika'];
+    if (REPORT_MODE === 'public') hideTrendCats.push('Budova');
+    document.querySelectorAll('tr.trend-cat').forEach(function(catRow) {
+      var catTd = catRow.querySelector('td');
+      if (!catTd) return;
+      var catText = catTd.textContent.trim();
+      if (hideTrendCats.some(function(c){ return catText.indexOf(c) >= 0; })) {
+        catRow.style.display = 'none';
+        var next = catRow.nextElementSibling;
+        while (next && !next.classList.contains('trend-cat')) {
+          next.style.display = 'none';
+          next = next.nextElementSibling;
+        }
+      }
+    });
+
+    // Skrýt řádek "Tržby z konzultací" v trendové tabulce
+    document.querySelectorAll('table tr').forEach(function(row) {
+      var firstTd = row.querySelector('td:first-child');
+      if (firstTd && firstTd.textContent.trim().indexOf('Tržby') >= 0) {
+        row.style.display = 'none';
       }
     });
   }
@@ -849,6 +892,7 @@
     if (footer) footer.innerHTML = 'Report zpracoval t&yacute;m P-PINK &bull; ' + label;
     if (month === 'trendy') { buildTrendTable(); buildCharts(); }
     if (month === 'rozpocet') { buildRozpocetTable(); }
+    if (REPORT_MODE !== 'internal') applyModeRestrictions();
     var btn = document.getElementById('tab-btn-' + month);
     if (btn) btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
   }
