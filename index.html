@@ -833,10 +833,14 @@
       if (lbl && lbl.textContent.indexOf('Tržby') >= 0) el.style.display = 'none';
     });
 
-    // Skrýt řádky "Tržby" v kartách měsíce
+    // Skrýt řádky "Tržby" v kartách měsíce (různé struktury)
     document.querySelectorAll('.row').forEach(function(row) {
       var rl = row.querySelector('.rl');
       if (rl && rl.textContent.trim().indexOf('Tržby') >= 0) row.style.display = 'none';
+    });
+    document.querySelectorAll('.prog-stat').forEach(function(stat) {
+      var sl = stat.querySelector('.prog-sl');
+      if (sl && sl.textContent.indexOf('Tržby') >= 0) stat.style.display = 'none';
     });
 
     // Skrýt finance a HR kategorie v trendové tabulce
