@@ -843,8 +843,10 @@
       if (sl && sl.textContent.indexOf('Tržby') >= 0) stat.style.display = 'none';
     });
 
-    // Skrýt finance a rozpočet grafy v Trendy
-    ['chart-finance', 'chart-rozpocet'].forEach(function(id) {
+    // Skrýt finance, HR a rozpočet grafy v Trendy
+    var chartsToHide = ['chart-finance', 'chart-rozpocet', 'chart-hr'];
+    if (REPORT_MODE === 'public') chartsToHide.push('chart-budova');
+    chartsToHide.forEach(function(id) {
       var canvas = document.getElementById(id);
       if (canvas) {
         var card = canvas.closest('.chart-card') || canvas.closest('.card');
