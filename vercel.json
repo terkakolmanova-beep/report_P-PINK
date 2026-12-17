@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/partner", "destination": "/index.html" },
+    { "source": "/public",  "destination": "/index.html" }
+  ]
+}

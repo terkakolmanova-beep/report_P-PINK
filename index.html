@@ -707,10 +707,39 @@
   </div>
 </div>
 
+<!-- PARTNER PASSWORD OVERLAY -->
+<div id="partner-pw-overlay" style="display:none;position:fixed;inset:0;background:rgba(65,20,103,0.94);z-index:10000;align-items:center;justify-content:center;">
+  <div style="background:#fff;border-radius:14px;padding:2.4rem 2.6rem;max-width:340px;width:90%;text-align:center;box-shadow:0 8px 40px rgba(0,0,0,0.3);">
+    <div style="font-size:22px;font-weight:800;color:#411467;letter-spacing:-0.5px;margin-bottom:0.3rem;">P-PINK</div>
+    <div style="font-size:11px;color:#9B8BB8;margin-bottom:1.4rem;">Pardubický inkubátor a akcelerátor</div>
+    <div style="font-size:14px;font-weight:700;color:#411467;margin-bottom:1.4rem;">Partnerský report 2026</div>
+    <input id="partner-pw-input" type="password" placeholder="Zadejte heslo"
+      autocomplete="off"
+      style="width:100%;padding:0.65rem 0.85rem;border:1.5px solid #ECE8F0;border-radius:8px;font-size:14px;outline:none;box-sizing:border-box;margin-bottom:0.8rem;font-family:inherit;"
+      onkeydown="if(event.key==='Enter')checkPartnerPassword()" />
+    <button onclick="checkPartnerPassword()"
+      style="width:100%;padding:11px;border:none;border-radius:8px;cursor:pointer;background:linear-gradient(135deg,#411467 0%,#8A37D2 100%);color:#fff;font-size:13px;font-weight:700;letter-spacing:0.05em;font-family:inherit;">Vstoupit</button>
+    <div id="partner-pw-err" style="font-size:11px;color:#c0003a;margin-top:0.7rem;min-height:16px;"></div>
+  </div>
+</div>
+
 <script>
+  var REPORT_MODE = (function() {
+    var p = window.location.pathname;
+    return p === '/partner' ? 'partner' : p === '/public' ? 'public' : 'internal';
+  })();
+
   (function() {
-    if (localStorage.getItem('ppink-auth') === '1') {
+    if (REPORT_MODE !== 'internal') {
       document.getElementById('pw-overlay').style.display = 'none';
+    } else if (localStorage.getItem('ppink-auth') === '1') {
+      document.getElementById('pw-overlay').style.display = 'none';
+    }
+    if (REPORT_MODE === 'partner') {
+      if (sessionStorage.getItem('ppink-partner-auth') !== '1') {
+        document.getElementById('partner-pw-overlay').style.display = 'flex';
+        setTimeout(function(){ document.getElementById('partner-pw-input').focus(); }, 50);
+      }
     }
   })();
 
@@ -745,6 +774,54 @@
     }
   }
 
+  function checkPartnerPassword() {
+    var input = document.getElementById('partner-pw-input');
+    var val = input.value.trim();
+    crypto.subtle.digest('SHA-256', new TextEncoder().encode(val)).then(function(buf) {
+      var hex = Array.from(new Uint8Array(buf)).map(function(b){ return b.toString(16).padStart(2,'0'); }).join('');
+      if (hex === 'e341a98f19ee969738ec20a5d2e2122bab47fbcaf6fa0e58b6ef30bdd720bfd4') {
+        sessionStorage.setItem('ppink-partner-auth', '1');
+        document.getElementById('partner-pw-overlay').style.display = 'none';
+      } else {
+        input.value = '';
+        document.getElementById('partner-pw-err').textContent = 'Nesprávné heslo, zkuste to znovu.';
+      }
+    });
+  }
+
+  function applyModeRestrictions() {
+    if (REPORT_MODE === 'internal') return;
+    var sectionsToHide = ['Lidské zdroje', 'Rizika a mitigace'];
+    if (REPORT_MODE === 'public') {
+      sectionsToHide = sectionsToHide.concat(['Finance', 'Budova']);
+    }
+    document.querySelectorAll('.sec-label').forEach(function(label) {
+      var text = label.textContent.trim();
+      if (sectionsToHide.some(function(s){ return text.indexOf(s) === 0; })) {
+        label.style.display = 'none';
+        var el = label.nextElementSibling;
+        while (el && !el.classList.contains('sec-label')) {
+          el.style.display = 'none';
+          el = el.nextElementSibling;
+        }
+      }
+    });
+    var cardTitlesToHide = ['Body pro'];
+    if (REPORT_MODE !== 'internal') {
+      cardTitlesToHide = cardTitlesToHide.concat(['IDZ – žádost o platbu', 'SMART akcelérátor+ II – žádost o FNV']);
+      if (REPORT_MODE === 'partner') {
+        document.querySelectorAll('.cf-card').forEach(function(el){ el.style.display = 'none'; });
+      }
+    }
+    document.querySelectorAll('.card-title').forEach(function(title) {
+      var text = title.textContent.trim();
+      if (cardTitlesToHide.some(function(s){ return text.indexOf(s) === 0; })) {
+        var card = title.closest('.card');
+        if (card) card.style.display = 'none';
+      }
+    });
+  }
+
   var TAB_LABELS = { leden: 'Leden 2026', unor: 'Únor 2026', brezen: 'Březen 2026', duben: 'Duben 2026', kveten: 'Květen 2026', cerven: 'Červen 2026', cervenec: 'Červenec 2026', srpen: 'Srpen 2026', zari: 'Září 2026', rijen: 'Říjen 2026', listopad: 'Listopad 2026', trendy: 'Trendy', rozpocet: 'Rozpočet 2026' };
   var activeMonth = 'rijen';
 
@@ -752,6 +829,7 @@
     switchTab('rijen');
     var bar = document.querySelector('.month-tabs');
     if (bar) bar.scrollLeft = bar.scrollWidth;
+    applyModeRestrictions();
   });
 
   function switchTab(month) {
